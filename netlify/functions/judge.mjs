@@ -38,7 +38,7 @@ ${past.length ? `Earlier wrong guesses: ${past.map(x => x.g).join(" | ")}\nClues
 - "yes" if the guess matches the meaning of the real answer (synonyms, different words, or a partial list that hits the main idea are fine; be generous).
 - "close" if it is on the right track but misses the main idea.
 - "no" otherwise.
-If the verdict is "close" or "no", write a short, playful clue in ${lang} (at most 12 words) that nudges toward the real answer without using any of its words. A "close" clue can be subtle; a "no" clue should point more clearly to the right area. Make it different from the clues already given. If the verdict is "yes", the clue is an empty string.`;
+If the verdict is "close" or "no", write a short, playful clue in ${lang} (at most 8 words). The clue must be SUBTLE: hint only at the general feeling, moment or category, never at the specific thing or action. Never use any word from the real answer, a synonym of it, or anything that gives it away on its own; the player should still have to think. A "close" clue only says whether they are warm and which way to lean, not what the answer is. Later clues may be a little less vague, never obvious. Make it different from the clues already given. If the verdict is "yes", the clue is an empty string.`;
 
   try {
     const client = new Anthropic({ apiKey: key });

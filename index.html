@@ -1086,8 +1086,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=30b05841e3"></script>
-<script src="real.js?v=30b05841e3"></script>
+<script src="content.js?v=318990a4f9"></script>
+<script src="real.js?v=318990a4f9"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -2198,7 +2198,7 @@ $("#lang-en").onclick=()=>{S.lang="en";save();render();};
 /* ---------- PLAY ---------- */
 const GAMES = [
   {id:"trivia", duck:"concierge", tint:"var(--sky)", vars:C.triviaRule},
-  {id:"love", duck:"peach", tint:"var(--paper)", get vars(){ return SAMPLE ? LOVE_OPEN : C.loveRule; }, get sub(){ return SAMPLE ? "g_love_o" : ""; }},
+  {id:"love", duck:"peach", tint:"var(--paper)", get vars(){ return (SAMPLE||JUDGE) ? LOVE_OPEN : C.loveRule; }, get sub(){ return (SAMPLE||JUDGE) ? "g_love_o" : ""; }},
   {id:"finish", duck:"traveler", tint:"var(--mint)"},
   {id:"scratch", duck:"suitcasekid", tint:"var(--lilac)"},
   {id:"deep", duck:"founder", tint:"var(--teal)", wide:true}
@@ -2240,7 +2240,7 @@ function renderPlay(){
 }
 const GAMES_A = [
   {id:"trivia", duck:"richwoman", tint:"var(--sky)", vars:C.triviaRule},
-  {id:"love", duck:"avocado", tint:"var(--paper)", get vars(){ return SAMPLE ? LOVE_OPEN : C.loveRule; }, get sub(){ return SAMPLE ? "g_love_o" : ""; }},
+  {id:"love", duck:"avocado", tint:"var(--paper)", get vars(){ return (SAMPLE||JUDGE) ? LOVE_OPEN : C.loveRule; }, get sub(){ return (SAMPLE||JUDGE) ? "g_love_o" : ""; }},
   {id:"finish", duck:"tiger", tint:"var(--mint)"},
   {id:"scratch", duck:"pancake", tint:"var(--lilac)"},
   {id:"deep", duck:"lobbyboy", tint:"var(--teal)", wide:true}
@@ -2574,9 +2574,9 @@ const blobToData = b => new Promise((res,rej)=>{ if(b.size>3.5e6) return rej("bi
 
 /* lenguaje del amor: open answer, Claude decides (yes / close with a subtle hint / no). Falls back to multiple choice if Claude isn't available. */
 let SAMPLE = null; (async()=>{ try{ SAMPLE = await window.claude?.use?.("sample"); }catch(e){ SAMPLE=null; } if(SAMPLE && typeof tab!=="undefined" && tab==="play") render(); })();
-const LOVE_OPEN = {ask:3, tries:5};
+const LOVE_OPEN = {ask:3, tries:3};
 /* V100: on the installed app, Claude judges Love Language answers through /api/judge (the key is kept on Netlify) */
-let JUDGE = false; if(HOSTED) fetch("/api/judge",{cache:"no-store"}).then(r=>r.json()).then(r=>{ JUDGE=!!(r&&r.ready); }).catch(()=>{});
+let JUDGE = false; if(HOSTED) fetch("/api/judge",{cache:"no-store"}).then(r=>r.json()).then(r=>{ JUDGE=!!(r&&r.ready); if(JUDGE) try{ render(); }catch(e){} }).catch(()=>{});
 function loveAnswer(q){ if(isA()) return C.loveOptions[q.a] ? tx(C.loveOptions[q.a]) : String(q.a); return q.opts ? tx(q.opts[0]) : tx(C.loveOptions[q.a]); }
 async function judgeLove(question, answer, guess, past){
   const lang = L()==="es" ? "Spanish" : "English";
@@ -2588,7 +2588,7 @@ ${past.length?`Earlier wrong guesses: ${past.map(x=>x.g).join(" | ")}\nHints alr
 - "yes" if the guess matches the meaning of the real answer (synonyms, different words, partial lists that hit the main idea are fine; be generous).
 - "close" if it is on the right track but misses the main idea.
 - "no" otherwise.
-If "close" or "no", write a short, playful clue in ${lang}, at most 12 words, that nudges toward the real answer without using any of its words ("close" can be subtle, "no" should point more clearly), different from the hints already given.
+If "close" or "no", write a short, playful, SUBTLE clue in ${lang}, at most 8 words: hint only at the general feeling, moment or category, never the specific thing; no word from the answer, no synonym, nothing that gives it away; later clues may be a little less vague, never obvious; different from the hints already given.
 Reply with JSON only: {"verdict":"yes"|"close"|"no","hint":"..."}`;
   if(!SAMPLE){ const res = await fetch("/api/judge",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question, answer, guess, past, lang:L()})});
     if(!res.ok) throw new Error("judge "+res.status); return res.json(); }
@@ -2615,7 +2615,7 @@ function openLove(){
       catch(err){ btn.disabled=false; btn.textContent=t("loveCheck"); if(err?.code==="not_granted"){ SAMPLE=null; return openQuiz("love"); } return toast(t("loveErr")); }
       if(!started){ started=true; useTry("love",false); }
       if(res.verdict!=="yes"){
-        past.push({g:guess, h:res.verdict==="close"?res.hint:""});
+        past.push({g:guess, h:res.hint||""});
         if(past.length < LOVE_OPEN.tries){ step(res.verdict==="close" ? "💡 "+t("loveClose")+" "+(res.hint||"") : t("loveNo")+(res.hint?" 💡 "+res.hint:"")); return stageReact(false); }
         marks[i]=false; const w=week(); w.log[w.log.length-1].won=false; save();
         return showResult(false, `${dots(-1)}<p class="hint" style="text-align:center">${t("loveOut")}</p>`);
@@ -3097,7 +3097,7 @@ Object.assign(T.en, {stkTitle:"Sticker album", tabAlbum:"Album",
   gq_finish:"Will you both pick the same?", gr_finish:"2 matches = a coin each · 5 = bonus", g_finish_A:"Answer the same 5 as Indiana. If you match, you both win.", sec_finish_s:"Write a situation. You both answer it; there's no right answer, you win if you match", g_finish_s:"Both of you answer the same 5. Every 2 matches = a coin each; all 5 = a bonus coupon.",
   tw1T:"Welcome to Casita Huma!", tw1:"Here you play, earn coins and win coupons you can use whenever you want. They never expire. Let me show you around.", twStart:"Show me",
   tw2T:"Tries, coins and coupons", tw2:"You get 3 tries every 3 days. Every game you win gives you a coin, and every 3 wins, a coupon.",
-  tw3:"5 questions about Andrew with 4 options. Get 3 right and you win.", tw4:"Write what Andrew would want in each situation. You get 5 tries per question.",
+  tw3:"5 questions about Andrew with 4 options. Get 3 right and you win.", tw4:"Write what Andrew would want in each situation. You get 3 tries per question.",
   tw5:"You both answer the same 5 questions. If you pick the same, you both win coins.", tw6:"Find 3 matching Duckoos. Pure luck!",
   tw7:"A deep question once a month, answered with a voice note. It doesn't use a try.",
   tw8:"Every coupon you win lands here. Use them whenever you want; once used, they're gone.", tw9:"Our couple tools: notes from therapy, agreements, our monthly check-in and calm-down plans.",
@@ -3127,7 +3127,7 @@ Object.assign(T.es, {stkTitle:"Álbum de monas", tabAlbum:"Álbum",
   gq_finish:"¿Elegirán lo mismo?", gr_finish:"2 iguales = 1 moneda c/u · 5 = bono", g_finish_A:"Responde las mismas 5 que Indiana. Si coinciden, ganan los dos.", sec_finish_s:"Escribe una situación. Los dos la responden; no hay respuesta correcta, ganan si coinciden", g_finish_s:"Los dos responden las mismas 5. Cada 2 iguales = 1 moneda para cada uno; las 5 = cupón de bono.",
   tw1T:"¡Bienvenida a Casita Huma!", tw1:"Aquí juegas, ganas monedas y cupones que puedes usar cuando quieras. Nunca caducan. Te enseño rapidito.", twStart:"Enséñame",
   tw2T:"Intentos, monedas y cupones", tw2:"Tienes 3 intentos cada 3 días. Cada juego que ganas te da una moneda, y cada 3 victorias, un cupón.",
-  tw3:"5 preguntas sobre Andrew con 4 opciones. Acierta 3 y ganas.", tw4:"Escribe lo que Andrew querría en cada situación. Tienes 5 intentos por pregunta.",
+  tw3:"5 preguntas sobre Andrew con 4 opciones. Acierta 3 y ganas.", tw4:"Escribe lo que Andrew querría en cada situación. Tienes 3 intentos por pregunta.",
   tw5:"Los dos responden las mismas 5 preguntas. Si eligen lo mismo, ganan monedas los dos.", tw6:"Encuentra 3 Duckoos iguales. ¡Pura suerte!",
   tw7:"Una pregunta profunda al mes que se responde con nota de voz. No gasta intentos.",
   tw8:"Aquí llega cada cupón que ganas. Úsalo cuando quieras; ya usado, no vuelve.", tw9:"Nuestras herramientas de pareja: notas de terapia, acuerdos, el check-in del mes y planes para calmarnos.",

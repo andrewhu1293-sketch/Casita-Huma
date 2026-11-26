@@ -5,9 +5,9 @@ import { getStore } from "@netlify/blobs";
 
 // What's new: change the id and the text on each update you want announced (same id = no new push).
 const NOTE = {
-  id: "v101-amor",
-  title: "Lenguaje del amor, nueva versión 💬",
-  body: "Ahora escribes tu propia respuesta y Claude decide si le atinaste. Si no, te da una pista 💡",
+  id: "v103-amor",
+  title: "Lenguaje del amor 💬",
+  body: "Ahora tienes 3 intentos por pregunta, y las pistas son más sutiles 🤫",
 };
 
 export default async () => {
