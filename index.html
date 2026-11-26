@@ -1086,8 +1086,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=4772dcdb10"></script>
-<script src="real.js?v=4772dcdb10"></script>
+<script src="content.js?v=f6c796299f"></script>
+<script src="real.js?v=f6c796299f"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -3086,7 +3086,7 @@ Object.assign(T.en, {stkTitle:"Sticker album", tabAlbum:"Album",
   stkPage:"Page {n}", stkPageDone:"Page complete! You won a coupon.", buyPack:"Buy a pack · 3 🪙", buyCost:"3 coins · 3 stickers", noCoins:"A pack costs 3 coins. Win games to earn more!",
   packNew:"New pack", packTap:"Tap the pack to open it", packFlip:"Tap each sticker to flip it",
   stkNew:"New!", stkDup:"Duplicate", stkShiny:"Shiny!", toPaste:"To paste", pasteHint:"Drag each sticker to its number in the album.",wrongSlot:"That's not its spot. Look for {n}",dragTip:"Drag it to number {n}", pasteGo:"Paste them",
-  pasteNone:"Nothing to paste. Buy a pack!", already:"You already pasted this one", swap:"Trade 3 duplicates for 1 coin", swapped:"+1 coin",
+  pasteNone:"Nothing to paste. Buy a pack!", already:"You already pasted this one", swap:"Trade 7 duplicates for 1 coin", swapped:"+1 coin",
   stkNoStory:"{a} hasn't written the story of this sticker yet.", letterTitle:"Sealed letter from {a}", letterLead:"One line appears at a time as you fill your album.",
   letterEmpty:"{a} is still writing this letter.", letterLines:"{n} of {t} lines", letterNewLine:"✉️ A new line of the letter appeared",
   eggTitle:"You found a secret!", eggCount:"Secrets found: {n}/{t}", eggHint:"There are {t} hidden in the app. Tap where you least expect it.",
@@ -3116,7 +3116,7 @@ Object.assign(T.es, {stkTitle:"Álbum de monas", tabAlbum:"Álbum",
   stkPage:"Página {n}", stkPageDone:"¡Página llena! Te ganaste un cupón.", buyPack:"Comprar sobre · 3 🪙", buyCost:"3 monedas · 3 monas", noCoins:"Un sobre cuesta 3 monedas. ¡Gana juegos para conseguir más!",
   packNew:"Sobre nuevo", packTap:"Toca el sobre para abrirlo", packFlip:"Toca cada mona para voltearla",
   stkNew:"¡Nueva!", stkDup:"Repetida", stkShiny:"¡Brillante!", toPaste:"Por pegar", pasteHint:"Arrastra cada mona a su número en el álbum.",dragTip:"Arrástrala al número {n}",wrongSlot:"Ese no es su lugar. Busca el {n}", pasteGo:"Pegarlas",
-  pasteNone:"No tienes monas por pegar. ¡Compra un sobre!", already:"Esta ya la pegaste", swap:"Cambiar 3 repetidas por 1 moneda", swapped:"+1 moneda",
+  pasteNone:"No tienes monas por pegar. ¡Compra un sobre!", already:"Esta ya la pegaste", swap:"Cambiar 7 repetidas por 1 moneda", swapped:"+1 moneda",
   stkNoStory:"{a} todavía no escribe la historia de esta mona.", letterTitle:"Carta sellada de {a}", letterLead:"Se revela una línea a la vez mientras llenas tu álbum.",
   letterEmpty:"{a} todavía está escribiendo esta carta.", letterLines:"{n} de {t} líneas", letterNewLine:"✉️ Se reveló una línea nueva de la carta",
   eggTitle:"¡Encontraste un secreto!", eggCount:"Secretos encontrados: {n}/{t}", eggHint:"Hay {t} escondidos en la app. Toca donde menos lo esperas.",
@@ -3311,6 +3311,7 @@ function pasteMona(idx){
   if(pages.length) setTimeout(()=>{ sfx("page"); confetti(110); toast(t("stkPageDone")); }, 600);
   else if(li1.n>li0) setTimeout(()=>toast(t("letterNewLine")), 600);
 }
+const SWAP_N = 7;
 function dupsInTray(){ return ST().loose.map((x,i)=>({x,i})).filter(({x})=>ST().own[x.id] && !(x.shiny && !ST().shiny[x.id])); }
 function checkPages(){
   const done=[]; pagesOf(stickers()).forEach((pg,i)=>{ if(pg.length===PAGE && pg.every(s=>ST().own[s.id]) && !ST().pages.includes(i)){
@@ -3368,7 +3369,7 @@ function renderAlbum(){
       <p class="hint">${t("pasteHint")}</p><div class="tray-row">${loose.map((it,i)=>{ const s=all.find(x=>x.id===it.id); if(!s) return "";
         const dup = ST().own[it.id] && !(it.shiny && !ST().shiny[it.id]);
         return `<button type="button" class="loose ${dup?"isdup":""}" data-paste="${i}">${monaHTML(s,{shiny:it.shiny})}${dup?`<em>${t("stkDup")}</em>`:""}</button>`; }).join("")}</div>
-        ${dups.length>=3?`<button class="btn small ghost" type="button" id="swap">${t("swap")}</button>`:""}</section>` : ""}
+        ${dups.length>=SWAP_N?`<button class="btn small ghost" type="button" id="swap">${t("swap")}</button>`:""}</section>` : ""}
     ${letterHTML()}
     ${pagesOf(all).map((pg,i)=>{ const full = pg.length===PAGE && pg.every(s=>ST().own[s.id]);
       return `<section class="stk-page ${full?"full":""}"><div class="stk-ph"><b>${t("stkPage",{n:i+1})}</b><span>${full?"✓ ":""}${pg.filter(s=>ST().own[s.id]).length}/${PAGE}</span></div>
@@ -3379,7 +3380,7 @@ function renderAlbum(){
   document.querySelectorAll("[data-paste]").forEach(dragMona);
   document.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>openSticker(b.dataset.stk));
   $("#letterBtn").onclick = openLetter;
-  if($("#swap")) $("#swap").onclick=()=>{ const d=dupsInTray().slice(0,3).map(x=>x.i).sort((a,b)=>b-a); d.forEach(i=>{ const it=ST().loose[i]; ST().own[it.id]++; ST().loose.splice(i,1); }); ST().coins++; save(); sfx("coin"); toast(t("swapped")); renderAlbum(); };
+  if($("#swap")) $("#swap").onclick=()=>{ const d=dupsInTray().slice(0,SWAP_N).map(x=>x.i).sort((a,b)=>b-a); if(d.length<SWAP_N) return; d.forEach(i=>{ const it=ST().loose[i]; ST().own[it.id]++; ST().loose.splice(i,1); }); ST().coins++; save(); sfx("coin"); toast(t("swapped")); renderAlbum(); };
 }
 
 /* top of Jugar: big circles for tries and coins */

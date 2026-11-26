@@ -5,9 +5,9 @@ import { getStore } from "@netlify/blobs";
 
 // What's new: change the id and the text on each update you want announced (same id = no new push).
 const NOTE = {
-  id: "v104-intento",
-  title: "Un intento de regalo 🎟️",
-  body: "Indiana: Andrew te regaló 1 intento más para jugar hoy.",
+  id: "v105-repetidas",
+  title: "Casita Huma se actualizó ✨",
+  body: "Ahora cambias 7 monas repetidas por 1 moneda 🪙",
 };
 
 export default async () => {
