@@ -1086,8 +1086,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=318990a4f9"></script>
-<script src="real.js?v=318990a4f9"></script>
+<script src="content.js?v=4772dcdb10"></script>
+<script src="real.js?v=4772dcdb10"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -3150,6 +3150,8 @@ S.stk ||= {}; S.stk.her ||= blankStk(); S.stk.andrew ||= blankStk();
 if(!S.fixOne1126){ S.fixOne1126=true; const k="P"+periodIdx(); if(k==="P5"){ S.pers ||= {}; S.aPers ||= {};
   [S.pers, S.aPers].forEach(m=>{ const o = m[k] ||= {used:0,extra:0,log:[]}; o.used = Math.max(o.used, TRIES+(o.extra||0)-1); });
   S.triesGiftSeen = Math.max(S.triesGiftSeen||0, 1795728600000); } save(); }
+/* one-time (Andrew, 2026-11-26 21:31 UTC): Indiana gets +1 try this period (max 3); Andrew unchanged */
+if(!S.fixPlus1126){ S.fixPlus1126=true; const k="P"+periodIdx(); if(k==="P5"){ S.pers ||= {}; const o = S.pers[k] ||= {used:0,extra:0,log:[]}; o.used = Math.max(o.extra||0, o.used-1); } save(); }
 let welcomeCoinNow=false; ["her","andrew"].forEach(p=>{ const o=S.stk[p]; if(!o.welcomeCoin){ o.welcomeCoin=true; o.coins=(o.coins||0)+1; welcomeCoinNow=true; } });
 if(welcomeCoinNow){ save(); setTimeout(()=>{ toast(L()==="es"?"🪙 ¡Te regalamos una moneda de bienvenida!":"🪙 Here’s a welcome coin for you!"); try{ sfx("coin"); }catch(e){} }, 5200); }
 S.letter ||= {andrew:"", her:""}; S.letterSeen ||= {}; S.secrets ||= {andrew:"", her:""}; S.eggs ||= {her:[], andrew:[]};
