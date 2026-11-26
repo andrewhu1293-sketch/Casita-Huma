@@ -1086,8 +1086,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=f91af0dee4"></script>
-<script src="real.js?v=f91af0dee4"></script>
+<script src="content.js?v=657ac80fc8"></script>
+<script src="real.js?v=657ac80fc8"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -2575,6 +2575,8 @@ const blobToData = b => new Promise((res,rej)=>{ if(b.size>3.5e6) return rej("bi
 /* lenguaje del amor: open answer, Claude decides (yes / close with a subtle hint / no). Falls back to multiple choice if Claude isn't available. */
 let SAMPLE = null; (async()=>{ try{ SAMPLE = await window.claude?.use?.("sample"); }catch(e){ SAMPLE=null; } if(SAMPLE && typeof tab!=="undefined" && tab==="play") render(); })();
 const LOVE_OPEN = {ask:3, tries:5};
+/* V100: on the installed app, Claude judges Love Language answers through /api/judge (the key is kept on Netlify) */
+let JUDGE = false; if(HOSTED) fetch("/api/judge",{cache:"no-store"}).then(r=>r.json()).then(r=>{ JUDGE=!!(r&&r.ready); }).catch(()=>{});
 function loveAnswer(q){ if(isA()) return C.loveOptions[q.a] ? tx(C.loveOptions[q.a]) : String(q.a); return q.opts ? tx(q.opts[0]) : tx(C.loveOptions[q.a]); }
 async function judgeLove(question, answer, guess, past){
   const lang = L()==="es" ? "Spanish" : "English";
@@ -2586,14 +2588,16 @@ ${past.length?`Earlier wrong guesses: ${past.map(x=>x.g).join(" | ")}\nHints alr
 - "yes" if the guess matches the meaning of the real answer (synonyms, different words, partial lists that hit the main idea are fine; be generous).
 - "close" if it is on the right track but misses the main idea.
 - "no" otherwise.
-If "close", write a very subtle, playful hint in ${lang}, at most 10 words, that nudges without revealing any word of the real answer, and is different from the hints already given.
+If "close" or "no", write a short, playful clue in ${lang}, at most 12 words, that nudges toward the real answer without using any of its words ("close" can be subtle, "no" should point more clearly), different from the hints already given.
 Reply with JSON only: {"verdict":"yes"|"close"|"no","hint":"..."}`;
+  if(!SAMPLE){ const res = await fetch("/api/judge",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question, answer, guess, past, lang:L()})});
+    if(!res.ok) throw new Error("judge "+res.status); return res.json(); }
   const r = await SAMPLE.json(prompt, {modelTier:"quick", cache:false});
   const v = String(r?.verdict||"no").toLowerCase();
   return {verdict: ["yes","close","no"].includes(v)?v:"no", hint: String(r?.hint||"")};
 }
 function openLove(){
-  if(!SAMPLE) return openQuiz("love");
+  if(!SAMPLE && !JUDGE) return openQuiz("love");
   const pool = shuffle(remaining("love")).slice(0, LOVE_OPEN.ask);
   if(!pool.length) return toast(t("allDone"));
   const marks=[]; let i=0, started=false, past=[];
@@ -2612,7 +2616,7 @@ function openLove(){
       if(!started){ started=true; useTry("love",false); }
       if(res.verdict!=="yes"){
         past.push({g:guess, h:res.verdict==="close"?res.hint:""});
-        if(past.length < LOVE_OPEN.tries){ step(res.verdict==="close" ? "💡 "+t("loveClose")+" "+(res.hint||"") : t("loveNo")); return stageReact(false); }
+        if(past.length < LOVE_OPEN.tries){ step(res.verdict==="close" ? "💡 "+t("loveClose")+" "+(res.hint||"") : t("loveNo")+(res.hint?" 💡 "+res.hint:"")); return stageReact(false); }
         marks[i]=false; const w=week(); w.log[w.log.length-1].won=false; save();
         return showResult(false, `${dots(-1)}<p class="hint" style="text-align:center">${t("loveOut")}</p>`);
       }
@@ -3078,8 +3082,8 @@ function renderAndrew(){
 
 /* ---------- FUN PACK: monas album with coins, sealed letter, hidden secrets, sounds, confetti ---------- */
 Object.assign(T.en, {stkTitle:"Sticker album", tabAlbum:"Album",
-  stkLead:"Win a game, get a coin. A coin buys a pack of 3 stickers. Paste them, fill a page and win a coupon.",
-  stkPage:"Page {n}", stkPageDone:"Page complete! You won a coupon.", buyPack:"Buy a pack", buyCost:"1 coin · 3 stickers", noCoins:"Win a game to earn coins",
+  stkLead:"Win a game, get a coin. 3 coins buy a pack of 3 stickers. Paste them, fill a page and win a coupon.",
+  stkPage:"Page {n}", stkPageDone:"Page complete! You won a coupon.", buyPack:"Buy a pack · 3 🪙", buyCost:"3 coins · 3 stickers", noCoins:"A pack costs 3 coins. Win games to earn more!",
   packNew:"New pack", packTap:"Tap the pack to open it", packFlip:"Tap each sticker to flip it",
   stkNew:"New!", stkDup:"Duplicate", stkShiny:"Shiny!", toPaste:"To paste", pasteHint:"Drag each sticker to its number in the album.",wrongSlot:"That's not its spot. Look for {n}",dragTip:"Drag it to number {n}", pasteGo:"Paste them",
   pasteNone:"Nothing to paste. Buy a pack!", already:"You already pasted this one", swap:"Trade 3 duplicates for 1 coin", swapped:"+1 coin",
@@ -3097,7 +3101,7 @@ Object.assign(T.en, {stkTitle:"Sticker album", tabAlbum:"Album",
   tw5:"You both answer the same 5 questions. If you pick the same, you both win coins.", tw6:"Find 3 matching Duckoos. Pure luck!",
   tw7:"A deep question once a month, answered with a voice note. It doesn't use a try.",
   tw8:"Every coupon you win lands here. Use them whenever you want; once used, they're gone.", tw9:"Our couple tools: notes from therapy, agreements, our monthly check-in and calm-down plans.",
-  tw10:"Coins buy packs of 3 stickers made from our photos. Fill a page and you win a coupon. There's also a sealed letter hiding in there…",
+  tw10:"3 coins buy a pack of 3 stickers made from our photos. Fill a page and you win a coupon. There's also a sealed letter hiding in there…",
   tw11T:"News", tw11:"Here you see what Andrew does: when he plays, wins or uses a coupon.",
   tw12T:"Your tab, Indiana", tw12:"This is your part: write your questions and coupons for Andrew. If you fill it all in, you win a super exclusive bonus. 🤫", twGo:"Let's play!",
   twA1T:"Welcome to Casita Huma!", twA1:"You play too: win coins and the coupons Indiana made for you. Let me show you around.", twA2:"You get your own 3 tries every 3 days. Every win gives you a coin, and every 3 wins, one of her coupons.", twA3:"Questions Indiana wrote about herself, with 4 options. It unlocks once she writes them in her tab.", twA4:"Pick what Indiana would want in each situation.", twA7:"Ask her one deep question a month and answer hers by voice note. It doesn't use a try.", twA8:"The coupons you win from Indiana land here. Use them whenever you want.", twA11:"Here you see what Indiana does: when she plays, wins or uses a coupon.", twA12T:"Your settings", twA12:"Locked with your code: add questions and coupons, reset tries and replay this tour.", aWipeT:"Start from zero", aWipeD:"Leaves this phone like new: games, coins, coupons, stickers, notes and both welcome tours. It asks who is playing again.", aWipeBtn:"Reset everything", aWipeQ:"Reset everything?", aWipeWarn:"Everything saved on this phone is erased and can't be recovered. The app opens like the first time.", aWipeYes:"Yes, erase it", ag_game:"Game", ag_game_d:"Tries, this round's plays, gift a coupon and the trip gift.", ag_her:"What she added", ag_her_d:"Everything Indiana has written in her tab, section by section.", ag_surp:"Surprises", ag_surp_d:"Her sealed letter, hidden secrets and the stickers made from your photos.", ag_app:"App", ag_app_d:"Welcome tours, test date, who this phone belongs to and starting from zero.", pushT:"Turn on notifications", pushD:"So you find out when the other one plays, wins or uses a coupon, even with the phone locked.", pushNeedApp:"Notifications work when the app is added to the Home Screen and opened from its icon.", pushBtn:"Turn on", pushOn:"Notifications on", pushHello:"All set! This is how your Casita Huma notifications will look.", pushDenied:"Notifications are blocked. Turn them on in Settings → Notifications → Casita Huma.", pushFail:"Couldn't turn them on. Try again in a moment.", pushSetT:"Notifications", pushPreview:"They work in the installed app on the iPhone, not in this preview.", pushIsOn:"On for this phone.", pushIsOff:"Off for this phone.", pushTest:"Send me a test", pushTestToast:"Lock your phone now: it arrives in 5 seconds.", pushTestBody:"Test notification: it works! 🦆", pushNone:"This phone isn't subscribed yet. Turn notifications on first.", ideasT:"Ideas (tap one)", ideasMore:"Other ideas", twSkip:"Skip", devT:"Who are you?", devD:"This phone stays set to one person.", devNow:"This phone is {n}'s.", devChange:"Change person", twAgainT:"Welcome tour", twAgainD:"Shows the welcome tour again, the way each of you sees it the first time.", twAgain:"Show the tour",
@@ -3108,8 +3112,8 @@ Object.assign(T.en, {stkTitle:"Sticker album", tabAlbum:"Album",
   mkAdd:"Add to album", mkAdded:"New sticker added to the album", mkList:"Stickers you made", mkHint:"Tip: a PNG without background looks like the others.",
   shinyUp:"Now it's shiny!"});
 Object.assign(T.es, {stkTitle:"Álbum de monas", tabAlbum:"Álbum",
-  stkLead:"Gana un juego y recibes una moneda. Con una moneda compras un sobre de 3 monas. Pégalas, llena una página y te ganas un cupón.",
-  stkPage:"Página {n}", stkPageDone:"¡Página llena! Te ganaste un cupón.", buyPack:"Comprar sobre", buyCost:"1 moneda · 3 monas", noCoins:"Gana un juego para conseguir monedas",
+  stkLead:"Gana un juego y recibes una moneda. Con 3 monedas compras un sobre de 3 monas. Pégalas, llena una página y te ganas un cupón.",
+  stkPage:"Página {n}", stkPageDone:"¡Página llena! Te ganaste un cupón.", buyPack:"Comprar sobre · 3 🪙", buyCost:"3 monedas · 3 monas", noCoins:"Un sobre cuesta 3 monedas. ¡Gana juegos para conseguir más!",
   packNew:"Sobre nuevo", packTap:"Toca el sobre para abrirlo", packFlip:"Toca cada mona para voltearla",
   stkNew:"¡Nueva!", stkDup:"Repetida", stkShiny:"¡Brillante!", toPaste:"Por pegar", pasteHint:"Arrastra cada mona a su número en el álbum.",dragTip:"Arrástrala al número {n}",wrongSlot:"Ese no es su lugar. Busca el {n}", pasteGo:"Pegarlas",
   pasteNone:"No tienes monas por pegar. ¡Compra un sobre!", already:"Esta ya la pegaste", swap:"Cambiar 3 repetidas por 1 moneda", swapped:"+1 moneda",
@@ -3127,7 +3131,7 @@ Object.assign(T.es, {stkTitle:"Álbum de monas", tabAlbum:"Álbum",
   tw5:"Los dos responden las mismas 5 preguntas. Si eligen lo mismo, ganan monedas los dos.", tw6:"Encuentra 3 Duckoos iguales. ¡Pura suerte!",
   tw7:"Una pregunta profunda al mes que se responde con nota de voz. No gasta intentos.",
   tw8:"Aquí llega cada cupón que ganas. Úsalo cuando quieras; ya usado, no vuelve.", tw9:"Nuestras herramientas de pareja: notas de terapia, acuerdos, el check-in del mes y planes para calmarnos.",
-  tw10:"Con las monedas compras sobres de 3 monas hechas con nuestras fotos. Llena una página y ganas un cupón. Y ahí se esconde una carta sellada…",
+  tw10:"Con 3 monedas compras un sobre de 3 monas hechas con nuestras fotos. Llena una página y ganas un cupón. Y ahí se esconde una carta sellada…",
   tw11T:"Novedades", tw11:"Aquí ves lo que hace Andrew: cuando juega, gana o usa un cupón.",
   tw12T:"Tu tab, Indiana", tw12:"Esta es tu parte: escribe tus preguntas y tus cupones para Andrew. Si lo llenas todo, te ganas un bono súper exclusivo. 🤫", twGo:"¡A jugar!",
   twA1T:"¡Bienvenido a Casita Huma!", twA1:"Tú también juegas: ganas monedas y los cupones que Indiana hizo para ti. Te enseño rapidito.", twA2:"Tienes tus propios 3 intentos cada 3 días. Cada victoria te da una moneda, y cada 3, uno de sus cupones.", twA3:"Preguntas que Indiana escribió sobre ella, con 4 opciones. Se activa cuando ella las escriba en su tab.", twA4:"Elige lo que Indiana querría en cada situación.", twA7:"Hazle una pregunta profunda al mes y contesta la suya con nota de voz. No gasta intentos.", twA8:"Aquí llegan los cupones que le ganas a Indiana. Úsalos cuando quieras.", twA11:"Aquí ves lo que hace Indiana: cuando juega, gana o usa un cupón.", twA12T:"Tus ajustes", twA12:"Con tu código: agregas preguntas y cupones, reinicias intentos y vuelves a ver esta bienvenida.", aWipeT:"Empezar de cero", aWipeD:"Deja este teléfono como nuevo: juegos, monedas, cupones, monas, notas y las dos bienvenidas. Vuelve a preguntar quién juega.", aWipeBtn:"Reiniciar todo", aWipeQ:"¿Reiniciar todo?", aWipeWarn:"Se borra todo lo guardado en este teléfono y no se puede recuperar. La app abre como la primera vez.", aWipeYes:"Sí, borrar todo", ag_game:"Juego", ag_game_d:"Intentos, jugadas de estos días, regalar un cupón y el regalo del viaje.", ag_her:"Lo que ella agregó", ag_her_d:"Todo lo que Indiana ha escrito en su tab, por sección.", ag_surp:"Sorpresas", ag_surp_d:"Su carta sellada, los secretos escondidos y las monas hechas con sus fotos.", ag_app:"App", ag_app_d:"Bienvenidas, fecha de prueba, de quién es este teléfono y empezar de cero.", pushT:"Activa los avisos", pushD:"Para que te enteres cuando el otro juega, gana o usa un cupón, aunque el celular esté bloqueado.", pushNeedApp:"Los avisos funcionan cuando la app está en la pantalla de inicio y la abres desde su ícono.", pushBtn:"Activar", pushOn:"Avisos activados", pushHello:"¡Listo! Así te van a llegar los avisos de Casita Huma.", pushDenied:"Los avisos están bloqueados. Actívalos en Ajustes → Notificaciones → Casita Huma.", pushFail:"No se pudieron activar. Intenta otra vez en un momento.", pushSetT:"Notificaciones", pushPreview:"Funcionan en la app instalada en el iPhone, no en esta vista previa.", pushIsOn:"Activadas en este teléfono.", pushIsOff:"Desactivadas en este teléfono.", pushTest:"Mándame una de prueba", pushTestToast:"Bloquea tu celular ya: llega en 5 segundos.", pushTestBody:"Notificación de prueba: ¡funciona! 🦆", pushNone:"Este teléfono todavía no está suscrito. Primero activa los avisos.", ideasT:"Ideas (toca una)", ideasMore:"Otras ideas", twSkip:"Saltar", devT:"¿Quién eres?", devD:"Este teléfono queda para una sola persona.", devNow:"Este teléfono es de {n}.", devChange:"Cambiar de persona", twAgainT:"Bienvenida", twAgainD:"Muestra otra vez el recorrido de bienvenida, como lo ve cada uno la primera vez.", twAgain:"Ver la bienvenida",
@@ -3257,15 +3261,16 @@ function winRewards(from){
 function winDots(n){ return `<div class="wdots" aria-label="${esc(t("toCoupon",{n}))}">${[0,1,2].map(i=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>🎟️</span></div><p class="hint" style="text-align:center">${t("toCoupon",{n})}</p>`; }
 document.addEventListener("click", e=>{ if(e.target.closest("[data-shop]")){ tab="album"; closeSheet(); window.scrollTo(0,0); } });
 
-/* packs: buy with a coin, 3 monas, duplicates possible */
+/* packs: buy with PACK_COST coins, 3 monas, duplicates possible */
+const PACK_COST = 3;
 function drawMona(){
   const all = stickers(), missing = all.filter(s=>!ST().own[s.id] && !ST().loose.some(l=>l.id===s.id));
   const pool = missing.length && Math.random()<0.5 ? missing : all;
   const s = pool[Math.floor(Math.random()*pool.length)]; return {id:s.id, shiny: Math.random()<0.08};
 }
 function buyPack(){
-  if(ST().coins<=0) return toast(t("noCoins"));
-  ST().coins--; const items=[drawMona(),drawMona(),drawMona()]; ST().loose.push(...items); save();
+  if(ST().coins<PACK_COST) return toast(t("noCoins"));
+  ST().coins-=PACK_COST; const items=[drawMona(),drawMona(),drawMona()]; ST().loose.push(...items); save();
   notify(`${nameOf(me())} opened a sticker pack`, `${nameOf(me())} abrió un sobre de monas`);
   openSheet(`<h3>${t("packNew")}</h3><p class="hint" style="text-align:center" id="packHint">${t("packTap")}</p>
     <button type="button" class="pack" id="packEnv" aria-label="${esc(t("packTap"))}"><span class="flap"></span><img src="ducks/us.webp" alt=""><b>Casita Huma</b><small>${t("stkTitle")}</small></button>`);
@@ -3281,7 +3286,7 @@ function buyPack(){
         const it=items[+p.dataset.i], dup = (ST().own[it.id] && !(it.shiny && !ST().shiny[it.id])) || items.slice(0,+p.dataset.i).some(x=>x.id===it.id);
         p.querySelector(".lab").textContent = it.shiny ? t("stkShiny") : dup ? t("stkDup") : t("stkNew"); if(dup&&!it.shiny) p.classList.add("isdup");
         sfx(it.shiny?"shiny":dup?"flip":"new"); if(it.shiny||!dup) confetti(it.shiny?80:25);
-        if(++flipped===items.length) $("#pickOut").innerHTML = `<div class="row-btns"><button class="btn" type="button" data-shop>${t("pasteGo")}</button>${ST().coins>0?`<button class="btn ghost" type="button" id="buyAgain">${t("buyPack")} (${ST().coins})</button>`:""}</div>`,
+        if(++flipped===items.length) $("#pickOut").innerHTML = `<div class="row-btns"><button class="btn" type="button" data-shop>${t("pasteGo")}</button>${ST().coins>=PACK_COST?`<button class="btn ghost" type="button" id="buyAgain">${t("buyPack")}</button>`:""}</div>`,
           $("#buyAgain") && ($("#buyAgain").onclick=buyPack);
       });
     }, 700);
@@ -3350,7 +3355,7 @@ function renderAlbum(){
   $("#view").innerHTML = `<h2 class="sec">${t("tabAlbum")}</h2>
     <div class="shop shop2">
       <div class="coin-big" aria-label="${t("coins")}: ${ST().coins}"><span>${ST().coins}</span></div>
-      <button class="btn" type="button" id="buy" ${ST().coins>0?"":"aria-disabled=\"true\""}>${t("buyPack")}</button>
+      <button class="btn" type="button" id="buy" ${ST().coins>=PACK_COST?"":"aria-disabled=\"true\""}>${t("buyPack")}</button>
       <span class="album-n">${have}<small>/${all.length}</small></span>
     </div>
     ${loose.length ? `<section class="tray"><div class="stk-ph"><b>${t("toPaste")}</b><span>${loose.length}</span></div>

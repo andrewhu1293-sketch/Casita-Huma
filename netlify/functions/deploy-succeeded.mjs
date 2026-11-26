@@ -5,9 +5,9 @@ import { getStore } from "@netlify/blobs";
 
 // What's new: change the id and the text on each update you want announced (same id = no new push).
 const NOTE = {
-  id: "v99-cupones",
+  id: "v100-sobres",
   title: "Casita Huma se actualizó ✨",
-  body: "Arreglado: los cupones ya no desaparecen. Andrew: tienes un cupón de Desayuno en la cama 🥞",
+  body: "Los sobres de monas ahora cuestan 3 monedas 🪙🪙🪙. Tus monedas y cupones siguen intactos.",
 };
 
 export default async () => {
