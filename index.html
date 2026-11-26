@@ -1086,8 +1086,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=7c08e71e71"></script>
-<script src="real.js?v=7c08e71e71"></script>
+<script src="content.js?v=f91af0dee4"></script>
+<script src="real.js?v=f91af0dee4"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -1230,7 +1230,8 @@ const fresh = () => ({lang:"es", wallet:[{uid:"w1",cid:"besitos",at:Date.now(),f
 let S;
 try{ S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)||"null")||{}); }catch(e){ S = fresh(); }
 S.her = Object.assign({coupons:[],bigcoupons:[],trivia:[],love:[],finish:[],deep:[],wait:[]}, S.her||{}); delete S.her.questions; S.aMonths ||= {}; S.aDeep ||= [];
-S.aWallet ||= []; if(!S.aWelcome){ S.aWelcome=true; if(!S.aWallet.some(w=>w.from==="welcome")) S.aWallet.unshift({uid:"wa1",cid:"besitos",at:Date.now(),from:"welcome",usedAt:null}); }
+S.aWallet ||= []; if(!S.aWallet.some(w=>w.uid==="gift-desayuno-1126")) S.aWallet.unshift({uid:"gift-desayuno-1126", text:"Desayuno en la cama", big:false, at:1795723200000, from:"gift", usedAt:null});
+if(!S.aWelcome){ S.aWelcome=true; if(!S.aWallet.some(w=>w.from==="welcome")) S.aWallet.unshift({uid:"wa1",cid:"besitos",at:Date.now(),from:"welcome",usedAt:null}); }
 S.activity ||= []; S.ex ||= []; S.notes ||= []; S.checkins ||= []; S.photos ||= []; S.agreements ||= []; S.calm ||= {her:{},andrew:{}}; S.wins ||= []; S.jar ||= []; S.streakOwed ||= {}; S.aWeeks ||= {}; S.weeks ||= {};
 const me = () => isA() ? "andrew" : "her", other = () => isA() ? "her" : "andrew";
 const nameOf = p => p==="andrew" ? "Andrew" : "Indiana";
@@ -1342,13 +1343,20 @@ function backupSoon(){ if(!HOSTED || !S.device) return; clearTimeout(bkTimer); b
 function backupNow(keep){ clearTimeout(bkTimer); bkTimer=null; if(!HOSTED || !S.device) return Promise.resolve(null);
   if(!S.savedAt) S.savedAt=Date.now();   // V85: the copy must carry the same time as its stamp, or the phone keeps "restoring" it
   const body=JSON.stringify({who:S.device, at:S.savedAt, state:S});
-  return fetch("/api/state",{method:"PUT",headers:{"content-type":"application/json"},body,keepalive:!!keep && body.length<60000}).then(r=>r.json()).then(r=>{ if(r&&r.ok){ S.backupAt=r.at; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} } return r; }).catch(()=>null); }
+  return fetch("/api/state",{method:"PUT",headers:{"content-type":"application/json"},body,keepalive:!!keep && body.length<60000}).then(r=>r.json()).then(r=>{ if(r&&r.ok){ S.backupAt=r.at; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+    if(r && (r.wallet || r.aWallet) && mergeWallets(r)){ save(); if($("#sheet").hidden) render(); }   // V99: coupons the server kept come back to this phone
+    return r; }).catch(()=>null); }
+/* V99: coupons are never deleted, so any copy (server, restore) is merged by uid; a used coupon stays used */
+function walletUnion(a, b){ const m=new Map(); for(const w of [...(a||[]), ...(b||[])]){ if(!w || !w.uid) continue; const o=m.get(w.uid);
+    if(!o) m.set(w.uid, Object.assign({}, w)); else if(w.usedAt && (!o.usedAt || w.usedAt<o.usedAt)) o.usedAt=w.usedAt; }
+  return [...m.values()].sort((x,y)=>(y.at||0)-(x.at||0)); }
+function mergeWallets(src){ let ch=false; for(const k of ["wallet","aWallet"]){ if(!src[k]) continue; const u=walletUnion(S[k], src[k]); if(JSON.stringify(u)!==JSON.stringify(S[k]||[])){ S[k]=u; ch=true; } } return ch; }
 addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden" && bkTimer) backupNow(true); });
 addEventListener("pagehide",()=>{ if(bkTimer) backupNow(true); });
 async function restoreFromServer(){ if(!HOSTED || !S.device) return false;
   try{ const r=await fetch("/api/state?who="+S.device,{cache:"no-store"}).then(r=>r.json());
     let recent=0; try{ recent=+sessionStorage.getItem("casita-restored")||0; }catch(e){}
-    if(r && r.state && (r.at||0) > (S.savedAt||0)+1000 && Date.now()-recent > 60000){ const keepDev=S.device, mine=S.mastered||{}; S=Object.assign(fresh(), r.state);
+    if(r && r.state && (r.at||0) > (S.savedAt||0)+1000 && Date.now()-recent > 60000){ const keepDev=S.device, mine=S.mastered||{}, myW={wallet:S.wallet, aWallet:S.aWallet}; S=Object.assign(fresh(), r.state); mergeWallets(myW);
       S.mastered ||= {}; for(const p of ["her","andrew"]) for(const k of ["trivia","love","finish"]){ ((S.mastered[p] ||= {})[k]) = [...new Set([...(((S.mastered[p]||{})[k])||[]), ...((mine[p]||{})[k]||[])])]; } S.device=keepDev; S.savedAt=r.at;
       try{ localStorage.setItem(KEY, JSON.stringify(S)); sessionStorage.setItem("casita-restored", String(Date.now())); }catch(e){} location.reload(); return true; }
     if(!r || !r.state || (S.savedAt||0) > (r.at||0)) backupNow(); }catch(e){}

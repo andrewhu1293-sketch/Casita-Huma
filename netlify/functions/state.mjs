@@ -35,10 +35,32 @@ export default async (req) => {
   if (!WHO.has(b.who) || !b.state || typeof b.state !== "object") return json({ error: "bad body" }, 400);
   const at = Number(b.at) || Date.now();
   const cur = await store.get("state-" + b.who, { type: "json" });
-  if (cur && cur.at > at) return json({ ok: false, newer: true, at: cur.at });
+  // Coupons are never deleted in the app, so every copy's coupons are merged: an older copy from any phone can't make one disappear.
+  const prev = await store.get("prev-" + b.who, { type: "json" });
+  const kept = (await store.get("wallets-" + b.who, { type: "json" })) || {};
+  const W = {};
+  for (const k of ["wallet", "aWallet"]) W[k] = mergeWallet(kept[k], prev && prev.state && prev.state[k], cur && cur.state && cur.state[k], b.state[k]);
+  await store.setJSON("wallets-" + b.who, W);
+  if (cur && cur.at > at) {
+    if (cur.state) { let ch = false; for (const k in W) if (JSON.stringify(cur.state[k] || []) !== JSON.stringify(W[k])) { cur.state[k] = W[k]; ch = true; } if (ch) await store.setJSON("state-" + b.who, cur); }
+    return json({ ok: false, newer: true, at: cur.at, wallet: W.wallet, aWallet: W.aWallet });
+  }
   if (cur) await store.setJSON("prev-" + b.who, cur);
+  Object.assign(b.state, W);
   await store.setJSON("state-" + b.who, { at, state: b.state, saved: Date.now() });
-  return json({ ok: true, at });
+  return json({ ok: true, at, wallet: W.wallet, aWallet: W.aWallet });
 };
+
+// union by uid; a used coupon stays used
+function mergeWallet(...lists) {
+  const m = new Map();
+  for (const l of lists) for (const w of (Array.isArray(l) ? l : [])) {
+    if (!w || !w.uid) continue;
+    const o = m.get(w.uid);
+    if (!o) m.set(w.uid, { ...w });
+    else if (w.usedAt && (!o.usedAt || w.usedAt < o.usedAt)) o.usedAt = w.usedAt;
+  }
+  return [...m.values()].sort((a, b) => (b.at || 0) - (a.at || 0));
+}
 
 export const config = { path: "/api/state" };
