@@ -810,6 +810,10 @@ main#view.home::before{display:none}
 .throw::-webkit-scrollbar{display:none}
 .thtile{position:relative;flex:0 0 112px;scroll-snap-align:center;border:2px solid transparent;background:var(--c);border-radius:18px;padding:34px 8px 12px;min-height:92px;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:var(--ink);font-family:var(--f-body);font-weight:500;font-size:.72rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .xsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.xsteps li{display:flex;gap:12px;align-items:flex-start;margin:0;background:#fff7f9;border-left:6px solid var(--c,#ffd8e4)}.xsteps .xn{flex:0 0 34px;height:34px;border-radius:50%;background:var(--cd,#9c3b5c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}.xsteps p{margin:4px 0 0;line-height:1.4}
+.nday{display:inline-block;background:var(--cd);color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:.82rem;margin:0 0 6px}.nnote .hint{display:block}.ntalk{display:block;margin:6px 0 2px;font-size:.85rem;color:var(--ink2)}
+.agchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.agchip input{position:absolute;opacity:0;pointer-events:none}.agchip span{display:inline-block;border-radius:999px;padding:8px 12px;background:#fff;border:2px solid var(--ac);font-weight:700;font-size:.85rem;cursor:pointer;min-height:36px}.agchip input:checked+span{background:var(--ac);border-color:var(--ink)}.agchip input:focus-visible+span{outline:2px solid var(--ink)}
+.agtop{margin:14px 0 6px}.agfilter{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.agfilter button{flex:0 0 auto;border:2px solid transparent;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:40px;color:var(--ink)}.agfilter button[aria-pressed="true"]{background:var(--cd);color:#fff}.agfilter small{opacity:.7;margin-left:2px}
+.aggrp{margin:10px 0 0}.aggrp h4{margin:0 0 6px;font-size:1rem}.agcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px;margin:0 0 8px;border-left:6px solid var(--ac)}.agcard>div{flex:1}.agcard p{margin:0 0 4px;line-height:1.4;font-weight:600}.agn{flex:0 0 auto;font-weight:800;color:var(--cd);font-size:.9rem;margin-top:2px}.agx{border:0;background:none;color:var(--ink2);font-size:1rem;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%}
 .thtile img{position:absolute;left:50%;top:-50px;transform:translateX(-50%);height:78px;width:auto;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .thtile[aria-pressed="true"]{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 6px 0 rgba(74,42,26,.12)}
 .thtile[aria-pressed="true"] img{transform:translateX(-50%) translateY(-4px) rotate(-6deg) scale(1.08)}
@@ -1087,8 +1091,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=f03a3183cd"></script>
-<script src="real.js?v=f03a3183cd"></script>
+<script src="content.js?v=4fab132b75"></script>
+<script src="real.js?v=4fab132b75"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -1155,7 +1159,7 @@ const T = {
   exSendAnswer:"Send voice answer",exYouAnswered:"You answered this one.",exArchive:"Our answers",exArchiveEmpty:"Your answered questions will be saved here.",exAsked:"Asked by {a}",exTag:"New question",
   noMic:"The microphone isn't available here. Add a voice memo file instead.",tooBig:"That recording is too long for the preview. Try a shorter one.",
   thLead:"For when we feel lost. Quick reminders and what we learn in therapy.",thNotes:"Our notes",frSource:"Reminders based on Fight Right by John and Julie Gottman, written in our own words.",
-  nTitle:"Title",nTitlePh:"e.g. Session on Nov 6",nText:"Note",nTextPh:"What we learned, what we agreed, homework…",nSave:"Save note",nEmpty:"No notes yet. Add what you want to remember from your sessions.",exclusiveTag:"Super exclusive coupon",exclusive:"Complete every section and you win a super exclusive coupon. What it is stays a secret until you open it.",exclusiveReady:"You did it! Open your super exclusive coupon in Wait and Win.",exclusiveGot:"You already won your super exclusive coupon. You can keep adding more.",
+  nTitle:"Title (optional)",nTitlePh:"e.g. Talking about money",nText:"What we talked about",nTextPh:"What we talked about in the session, what we learned, homework…",nSave:"Save note",nEmpty:"No notes yet. Add what you want to remember from your sessions.",exclusiveTag:"Super exclusive coupon",exclusive:"Complete every section and you win a super exclusive coupon. What it is stays a secret until you open it.",exclusiveReady:"You did it! Open your super exclusive coupon in Wait and Win.",exclusiveGot:"You already won your super exclusive coupon. You can keep adding more.",
   sec_coupons:"Little coupons",sec_coupons_s:"Small everyday treats, like a long hug or a snack",sec_bigcoupons:"Really nice coupons",sec_bigcoupons_s:"Bigger plans that are harder to win, like a date you plan",bigPh:"e.g. I take you to dinner at your favorite place",hersBig:"Really nice",sec_trivia:"Trivia about you",sec_trivia_s:"One right answer and three wrong ones",sec_love:"Love language",sec_love_s:"A situation and what you'd want. Andrew types his guess and Claude checks if it's close",loveAPh:"e.g. A long hug and my favorite snack",hL_q:"The question about you",hL_a:"The right answer",hL_w:"Three wrong answers that sound real",hL_s:"The situation",hL_love:"What you'd want",hL_who:"The situation",hL_deep:"Your question",sec_letter:"Your sealed letter for Andrew",sec_letter_s:"One line at a time appears as he fills his sticker album",sec_secrets:"Hidden secrets",sec_secrets_s:"Inside jokes or sweet notes. He finds them hidden around the app",sec_scratch:"Scratch and Win",sec_scratch_s:"Nothing to write: his prizes are the coupons you add below",herGames:"Questions for each game",herPrizes:"Prizes he can win",herExtras:"Surprises",sec_finish:"Who's more likely?",sec_finish_s:"Write a situation and pick who you think fits: Andrew, you or both",whoBoth:"Both of us",whoPick:"My answer:",sec_deep:"Question of the month",sec_deep_s:"Questions you can send Andrew, one per month, for him to answer by voice note",
   w1Ph:"Wrong answer 1",w2Ph:"Wrong answer 2",w3Ph:"Wrong answer 3",lovePh:"e.g. I had a bad day",lovePick:"What I'd want:",finPh:"e.g. Who would fall asleep first during a movie?",finAPh:"How you'd finish it",deepPh:"e.g. What do you dream about for us?",add:"Add",soon:"Waiting on Indiana",
   g_trivia_A:"Questions Indiana wrote about herself.",g_scratch_A:"Find 3 matching Duckoos.",g_love_A:"Pick what Indiana would want.",g_finish_A:"Guess who Indiana picked.",g_deep_A:"Ask her one question a month and answer hers by voice note. No coupon and no try used. Just a nice gesture.",deepThanks:"Thank you",deepThanksSub:"Your answer is saved. This one is just for the two of you.",whoPlays:"Preview, playing as:",pHer:"Indiana",weekOpenA:"Your try this week is ready",gamesA:"Your games",pickA:"Win one of the coupons she made for you.",needHer:"Indiana adds the coupons and questions for your games in her tab first.",g_herq:"Her Questions",g_herq_s:"Answer the questions she wrote about herself.",g_scratch_a:"",notifStubHer:"Coupon used. Indiana gets a notification.",loseSubA:""},
@@ -1216,7 +1220,7 @@ const T = {
   exSendAnswer:"Enviar respuesta de voz",exYouAnswered:"Ya contestaste esta.",exArchive:"Nuestras respuestas",exArchiveEmpty:"Aquí se guardan las preguntas contestadas.",exAsked:"Preguntó {a}",exTag:"Pregunta nueva",
   noMic:"El micrófono no está disponible aquí. Agrega un archivo de nota de voz.",tooBig:"La grabación es muy larga para la vista previa. Prueba una más corta.",
   thLead:"Para cuando nos sentimos perdidos. Recordatorios rápidos y lo que aprendemos en terapia.",thNotes:"Nuestras notas",frSource:"Recordatorios basados en Fight Right de John y Julie Gottman, escritos con nuestras palabras.",
-  nTitle:"Título",nTitlePh:"ej. Sesión del 6 de nov",nText:"Nota",nTextPh:"Lo que aprendimos, lo que acordamos, la tarea…",nSave:"Guardar nota",nEmpty:"Todavía no hay notas. Agrega lo que quieran recordar de sus sesiones.",exclusiveTag:"Cupón súper exclusivo",exclusive:"Completa todas las secciones y ganas un cupón súper exclusivo. Lo que es se queda en secreto hasta que lo abras.",exclusiveReady:"¡Lo lograste! Abre tu cupón súper exclusivo en Espera y gana.",exclusiveGot:"Ya ganaste tu cupón súper exclusivo. Puedes seguir agregando más.",
+  nTitle:"Título (opcional)",nTitlePh:"ej. Hablamos de dinero",nText:"Qué hablamos",nTextPh:"Qué hablamos en la sesión, qué aprendimos, la tarea…",nSave:"Guardar nota",nEmpty:"Todavía no hay notas. Agrega lo que quieran recordar de sus sesiones.",exclusiveTag:"Cupón súper exclusivo",exclusive:"Completa todas las secciones y ganas un cupón súper exclusivo. Lo que es se queda en secreto hasta que lo abras.",exclusiveReady:"¡Lo lograste! Abre tu cupón súper exclusivo en Espera y gana.",exclusiveGot:"Ya ganaste tu cupón súper exclusivo. Puedes seguir agregando más.",
   sec_coupons:"Cupones chiquitos",sec_coupons_s:"Detallitos de todos los días, como un abrazo largo o un antojito",sec_bigcoupons:"Cupones muy bonitos",sec_bigcoupons_s:"Planes más grandes y difíciles de ganar, como una cita que tú planeas",bigPh:"ej. Te llevo a cenar a tu lugar favorito",hersBig:"Muy bonito",sec_trivia:"Trivia sobre ti",sec_trivia_s:"Una respuesta correcta y tres incorrectas",sec_love:"Lenguaje del amor",sec_love_s:"Una situación y lo que tú querrías. Andrew escribe su respuesta y Claude revisa si se acerca",loveAPh:"ej. Un abrazo largo y mi antojito favorito",hL_q:"La pregunta sobre ti",hL_a:"La respuesta correcta",hL_w:"Tres respuestas incorrectas que suenen reales",hL_s:"La situación",hL_love:"Lo que tú querrías",hL_who:"La situación",hL_deep:"Tu pregunta",sec_letter:"Tu carta sellada para Andrew",sec_letter_s:"Se le revela una línea a la vez mientras llena su álbum de monas",sec_secrets:"Secretos escondidos",sec_secrets_s:"Chistes internos o notitas. Él los encuentra escondidos en la app",sec_scratch:"Rasca y gana",sec_scratch_s:"No tienes que escribir nada: sus premios son los cupones que agregas abajo",herGames:"Preguntas para cada juego",herPrizes:"Premios que puede ganar",herExtras:"Sorpresas",sec_finish:"¿Quién es más probable?",sec_finish_s:"Escribe una situación y elige a quién le queda: Andrew, tú o los dos",whoBoth:"Los dos",whoPick:"Mi respuesta:",sec_deep:"Pregunta del mes",sec_deep_s:"Preguntas que le puedes mandar a Andrew, una al mes, para que conteste con nota de voz",
   w1Ph:"Respuesta incorrecta 1",w2Ph:"Respuesta incorrecta 2",w3Ph:"Respuesta incorrecta 3",lovePh:"ej. Tuve un mal día",lovePick:"Lo que yo querría:",finPh:"ej. ¿Quién se quedaría dormido primero viendo una película?",finAPh:"Cómo la terminarías",deepPh:"ej. ¿Qué sueñas para nosotros?",add:"Agregar",soon:"Esperando a Indiana",
   g_trivia_A:"Preguntas que Indiana escribió sobre ella.",g_scratch_A:"Encuentra 3 Duckoos iguales.",g_love_A:"Elige lo que Indiana querría.",g_finish_A:"Adivina a quién eligió Indiana.",g_deep_A:"Hazle una pregunta al mes y contesta la suya con nota de voz. No gana cupón ni usa intento. Es un detalle bonito.",deepThanks:"Gracias",deepThanksSub:"Tu respuesta quedó guardada. Esta es solo para ustedes dos.",whoPlays:"Vista previa, juega:",pHer:"Indiana",weekOpenA:"Tu intento de esta semana está listo",gamesA:"Tus juegos",pickA:"Gana uno de los cupones que ella hizo para ti.",needHer:"Indiana agrega primero los cupones y preguntas de tus juegos en su pestaña.",g_herq:"Sus preguntas",g_herq_s:"Responde las preguntas que ella escribió sobre sí misma.",notifStubHer:"Cupón usado. Le llega un aviso a Indiana."}
@@ -2886,10 +2890,11 @@ async function shrink(file, max, q){ const bmp = await createImageBitmap(file); 
   const c=document.createElement("canvas"); c.width=Math.round(bmp.width*sc); c.height=Math.round(bmp.height*sc); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   return new Promise(r=>c.toBlob(r,"image/jpeg",q)); }
 /* ---------- THERAPY ---------- */
-let therapyTab = "fight", notesView = "shared";
+let therapyTab = "fight", notesView = "shared", fightView = "steps", agreeCat = "all";
 const TH = [
-  {k:"fight", c:"#bcdaf7", cd:"#3b5e7e", d:"caveman"}, {k:"express", c:"#ffd8e4", cd:"#9c3b5c", d:"us"}, {k:"notes", c:"#f3ec8a", cd:"#7d6f0e", d:"lobbyboy"}, {k:"checkin", c:"#dccff2", cd:"#634a93", d:"founder"},
-  {k:"agree", c:"#cfe6c4", cd:"#3f7a4a", d:"richman"}, {k:"calm", c:"#f8d2b8", cd:"#a9532a", d:"donotdisturb"}, {k:"wins", c:"#f6b3a7", cd:"#a8382a", d:"digger"}, {k:"jar", c:"#bfe6e2", cd:"#2e7570", d:"orange"}
+  /* V107 (Andrew): Fight Right + Pelea express share one tab; monthly check-in, calm-down plan and wins journal removed (their data stays saved) */
+  {k:"fight", c:"#bcdaf7", cd:"#3b5e7e", d:"caveman"}, {k:"notes", c:"#f3ec8a", cd:"#7d6f0e", d:"lobbyboy"},
+  {k:"agree", c:"#cfe6c4", cd:"#3f7a4a", d:"richman"}, {k:"jar", c:"#bfe6e2", cd:"#2e7570", d:"orange"}
 ];
 const CHECKIN_Q = ["ciWell","ciHard","ciAppr","ciNeed","ciTry"];
 const CALM_Q = ["calmHelps","calmHurts","calmSignal","calmTime"];
@@ -2904,6 +2909,10 @@ const EXPRESS = {
   es:["Una persona expresa su inconformidad.","La otra refleja lo que entendió, asegurándose de que la primera se sienta comprendida.","La otra persona expresa su perspectiva y recibe el mismo espacio de comprensión.","Ambos reflexionamos sobre nuestra responsabilidad individual y qué podríamos haber hecho mejor.","Buscamos una solución juntos y establecemos un compromiso concreto cuando sea necesario."],
   en:["One person shares what's bothering them.","The other reflects back what they understood, making sure the first feels understood.","The other person shares their perspective and gets the same space to be understood.","We both reflect on our own part and what we could have done better.","We look for a solution together and agree on a concrete commitment when needed."]};
 Object.assign(T.en,{exLead:"Our quick version, in 5 steps."}); Object.assign(T.es,{exLead:"Nuestra versión rápida, en 5 pasos."});
+const AGCATS = [{k:"talk",e:"💬",c:"#bcdaf7"},{k:"money",e:"💰",c:"#f3ec8a"},{k:"home",e:"🏠",c:"#f8d2b8"},{k:"time",e:"⏰",c:"#dccff2"},{k:"family",e:"👨‍👩‍👧",c:"#f6b3a7"},{k:"other",e:"✨",c:"#cfe6c4"}];
+function dayLong(d){ return new Date(d+"T12:00:00").toLocaleDateString(L()==="es"?"es-MX":"en-US",{weekday:"short",day:"numeric",month:"long",year:"numeric"}); }
+Object.assign(T.en,{fvSteps:"Step by step",fvExpress:"Express",nDay:"Session date",nSession:"Session",agCatQ:"What is it about?",ag_talk:"Communication",ag_money:"Money",ag_home:"Home",ag_time:"Time together",ag_family:"Family & friends",ag_other:"Other",agAll:"All",agCount:"{n} agreements",agBy:"{n} · since {d}",agRmQ:"Remove this agreement?"});
+Object.assign(T.es,{fvSteps:"Paso a paso",fvExpress:"Express",nDay:"Fecha de la sesión",nSession:"Sesión",agCatQ:"¿De qué trata?",ag_talk:"Comunicación",ag_money:"Dinero",ag_home:"Casa",ag_time:"Tiempo juntos",ag_family:"Familia y amigos",ag_other:"Otros",agAll:"Todos",agCount:"{n} acuerdos",agBy:"{n} · desde el {d}",agRmQ:"¿Quitar este acuerdo?"});
 /* V64: Fight Right as a step-by-step manual for when we're fighting (our own words, based on the book) */
 const FIGHT = [
   {es:{t:"Revisa cómo estás", d:["Antes de hablar, fíjate en tu cuerpo.","¿El corazón te late muy rápido? ¿Quieres ganar en vez de entender?"], q:""},
@@ -2960,25 +2969,27 @@ function renderTherapy(){
   const cur = TH.find(x=>x.k===therapyTab), o = nameOf(other());
   let body = "", bind = ()=>{};
   if(therapyTab==="fight"){
-    const cols = ["#cfe6c4","#bcdaf7","#f8d2b8","#dccff2"];
-    body = fightHTML(); bind = bindFight;
-  } else if(therapyTab==="express"){
-    /* V106: Andrew's express summary of how to fight (his exact words in Spanish) */
-    const xs = EXPRESS[L()==="es"?"es":"en"];
-    body = `<p class="hint">${t("exLead")}</p><ol class="xsteps">${xs.map((x,i)=>`<li class="card"><span class="xn">${i+1}</span><p>${esc(x)}</p></li>`).join("")}</ol>`;
+    const seg = `<div class="nseg" role="tablist"><button type="button" data-fv="steps" aria-pressed="${fightView==="steps"}">📖 ${t("fvSteps")}</button><button type="button" data-fv="express" aria-pressed="${fightView==="express"}">⚡ ${t("fvExpress")}</button></div>`;
+    const segBind = ()=>document.querySelectorAll("[data-fv]").forEach(b=>b.onclick=()=>{ fightView=b.dataset.fv; render(); });
+    if(fightView==="express"){
+      /* V106: Andrew's express summary of how to fight (his exact words in Spanish) */
+      const xs = EXPRESS[L()==="es"?"es":"en"];
+      body = seg + `<p class="hint">${t("exLead")}</p><ol class="xsteps">${xs.map((x,i)=>`<li class="card"><span class="xn">${i+1}</span><p>${esc(x)}</p></li>`).join("")}</ol>`;
+      bind = segBind;
+    } else { body = seg + fightHTML(); bind = ()=>{ segBind(); bindFight(); }; }
   } else if(therapyTab==="notes"){
     /* V68: shared notes for both + a private notebook for each person */
-    const priv = notesView==="mine", list = S.notes.map((n,i)=>({...n,i})).filter(n=>priv ? (n.priv && n.by===me()) : !n.priv);
+    const priv = notesView==="mine", list = S.notes.map((n,i)=>({...n,i})).filter(n=>priv ? (n.priv && n.by===me()) : !n.priv).sort((a,b)=>(b.day||ymd(new Date(b.at))).localeCompare(a.day||ymd(new Date(a.at))) || b.at-a.at);
     body = `<div class="nseg" role="tablist"><button type="button" data-nv="shared" aria-pressed="${!priv}">👫 ${t("nShared")}</button><button type="button" data-nv="mine" aria-pressed="${priv}">🔒 ${t("nMine")}</button></div>
       <p class="hint nwho">${priv?t("nMineD"):t("nSharedD",{o:nameOf(other())})}</p>
-      <form class="card ${priv?"npriv":""}" id="nf"><div class="field"><label for="nTitle">${t("nTitle")}</label><input id="nTitle" type="text" maxlength="80" placeholder="${esc(t("nTitlePh"))}"></div>
+      <form class="card ${priv?"npriv":""}" id="nf"><div class="field"><label for="nDay">📅 ${t("nDay")}</label><input id="nDay" type="date" value="${ymd(today())}" max="${ymd(today())}"></div><div class="field"><label for="nTitle">${t("nTitle")}</label><input id="nTitle" type="text" maxlength="80" placeholder="${esc(t("nTitlePh"))}"></div>
         <div class="field"><label for="nText">${t("nText")}</label><textarea id="nText" placeholder="${esc(t(priv?"nTextPhP":"nTextPh"))}"></textarea></div>
         <button class="btn small" type="submit">${t(priv?"nSaveP":"nSave")}</button></form>
-       <div class="ex">${list.length?list.map(n=>`<div class="item card nnote ${priv?"npriv":""}" style="margin:0"><small class="hint">${priv?"🔒 ":""}${nameOf(n.by)} · ${fmt(n.at)}</small><h4 style="margin:4px 0">${esc(n.title||"")}</h4><p style="margin:0;white-space:pre-wrap">${esc(n.text)}</p>
+       <div class="ex">${list.length?list.map(n=>`<div class="item card nnote ${priv?"npriv":""}" style="margin:0">${n.day?`<span class="nday">📅 ${t("nSession")} · ${dayLong(n.day)}</span>`:""}<small class="hint">${priv?"🔒 ":""}${nameOf(n.by)} · ${fmt(n.at)}</small>${n.title?`<h4 style="margin:4px 0">${esc(n.title)}</h4>`:""}${n.day?`<b class="ntalk">${t("nText")}</b>`:""}<p style="margin:0;white-space:pre-wrap">${esc(n.text)}</p>
          ${n.by===me()?`<div style="text-align:right"><button class="btn small ghost" type="button" data-nrm="${n.i}">${t("remove")}</button></div>`:""}</div>`).join(""):`<div class="empty"><img class="sticker" src="${duck(priv?"donotdisturb":"rabbit")}" alt="">${t(priv?"nEmptyP":"nEmpty")}</div>`}</div>`;
     bind = ()=>{ document.querySelectorAll("[data-nv]").forEach(b=>b.onclick=()=>{ notesView=b.dataset.nv; render(); });
       $("#nf").onsubmit=e=>{ e.preventDefault(); const text=$("#nText").value.trim(); if(!text) return;
-      S.notes.unshift({by:me(), title:$("#nTitle").value.trim(), text, at:Date.now(), priv});
+      S.notes.unshift({by:me(), title:$("#nTitle").value.trim(), text, at:Date.now(), priv, day:$("#nDay").value||ymd(today())});
       if(!priv) notify(`${nameOf(me())} added a therapy note`, `${nameOf(me())} agregó una nota de terapia`); else toast(t("nSavedP")); save(); render(); };
       document.querySelectorAll("[data-nrm]").forEach(b=>b.onclick=()=>{ S.notes.splice(+b.dataset.nrm,1); save(); render(); }); };
   } else if(therapyTab==="checkin"){
@@ -2992,7 +3003,24 @@ function renderTherapy(){
     bind = ()=>{ const f=$("#cif"); if(f) f.onsubmit=e=>{ e.preventDefault(); const a={}; CHECKIN_Q.forEach(q=>a[q]=$("#ci-"+q).value.trim()); if(!Object.values(a).some(Boolean)) return;
       S.checkins.push({month:mk, by:me(), a, at:Date.now()}); notify(`${nameOf(me())} did this month's check-in`, `${nameOf(me())} hizo el check-in del mes`); save(); render(); }; };
   } else if(therapyTab==="agree"){
-    const l = simpleList("agreements","agreePh","added an agreement","agregó un acuerdo"); body = l.html; bind=l.bind;
+    /* V107: agreements organized by topic, numbered in the order we made them */
+    const all = S.agreements.map((a,i)=>({...a,i})).sort((a,b)=>a.at-b.at).map((a,k)=>({...a,num:k+1})), catOf = a => AGCATS.some(c=>c.k===a.cat) ? a.cat : "other";
+    const used = AGCATS.filter(c=>all.some(a=>catOf(a)===c.k)); if(agreeCat!=="all" && !used.some(c=>c.k===agreeCat)) agreeCat="all";
+    const shown = AGCATS.filter(c=>agreeCat==="all"||c.k===agreeCat).map(c=>({c, list:all.filter(a=>catOf(a)===c.k).reverse()})).filter(g=>g.list.length);
+    body = `<p class="hint">${t("agreeHelp")}</p>
+      <form class="card" id="agf"><div class="field"><textarea id="agText" style="min-height:64px" placeholder="${esc(t("agreePh"))}" aria-label="${esc(t("agreePh"))}"></textarea></div>
+        <p class="hint" style="margin:0 0 6px">${t("agCatQ")}</p><div class="agchips" role="radiogroup">${AGCATS.map((c,i)=>`<label class="agchip" style="--ac:${c.c}"><input type="radio" name="agc" value="${c.k}" ${c.k==="other"?"checked":""}><span>${c.e} ${t("ag_"+c.k)}</span></label>`).join("")}</div>
+        <button class="btn small" type="submit">${t("add")}</button></form>
+      ${all.length ? `<div class="agtop"><b>${t("agCount",{n:all.length})}</b></div>
+        <div class="agfilter">${[{k:"all",e:"📋"}].concat(used).map(c=>`<button type="button" data-agf="${c.k}" aria-pressed="${agreeCat===c.k}">${c.e} ${t(c.k==="all"?"agAll":"ag_"+c.k)} <small>${c.k==="all"?all.length:all.filter(a=>catOf(a)===c.k).length}</small></button>`).join("")}</div>
+        ${shown.map(g=>`<section class="aggrp" style="--ac:${g.c.c}"><h4>${g.c.e} ${t("ag_"+g.c.k)}</h4>${g.list.map(a=>`<div class="agcard"><span class="agn">#${a.num}</span><div><p>${esc(a.text)}</p><small class="hint">${t("agBy",{n:nameOf(a.by),d:fmt(a.at)})}</small></div><button type="button" class="agx" data-agrm="${a.i}" aria-label="${t("remove")}">✕</button></div>`).join("")}</section>`).join("")}`
+      : `<div class="empty"><img class="sticker" src="${duck("richman")}" alt="">${t("emptyList")}</div>`}`;
+    bind = ()=>{ $("#agf").onsubmit=e=>{ e.preventDefault(); const text=$("#agText").value.trim(); if(!text) return; const cat=(document.querySelector('input[name="agc"]:checked')||{}).value||"other";
+        S.agreements.unshift({by:me(), text, at:Date.now(), cat}); agreeCat="all"; notify(`${nameOf(me())} added an agreement`, `${nameOf(me())} agregó un acuerdo`); save(); render(); };
+      document.querySelectorAll("[data-agf]").forEach(b=>b.onclick=()=>{ agreeCat=b.dataset.agf; render(); });
+      document.querySelectorAll("[data-agrm]").forEach(b=>b.onclick=()=>{ const a=S.agreements[+b.dataset.agrm]; if(!a) return;
+        openSheet(`<div class="result"><h3>${t("agRmQ")}</h3><p class="q">“${esc(a.text)}”</p><div class="row-btns"><button class="btn" type="button" id="agRmYes">${t("remove")}</button><button class="btn ghost" type="button" data-close>${t("cancel")}</button></div></div>`);
+        $("#agRmYes").onclick=()=>{ const k=S.agreements.indexOf(a); if(k>=0) S.agreements.splice(k,1); save(); closeSheet(); render(); }; }); };
   } else if(therapyTab==="wins"){
     const l = simpleList("wins","winsPh","added a win to the journal","agregó un logro al diario"); body = l.html; bind=l.bind;
   } else if(therapyTab==="calm"){
