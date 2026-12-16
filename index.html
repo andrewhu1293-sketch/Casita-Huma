@@ -809,6 +809,7 @@ main#view.home::before{display:none}
 .throw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:56px 16px 14px;scrollbar-width:none}
 .throw::-webkit-scrollbar{display:none}
 .thtile{position:relative;flex:0 0 112px;scroll-snap-align:center;border:2px solid transparent;background:var(--c);border-radius:18px;padding:34px 8px 12px;min-height:92px;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:var(--ink);font-family:var(--f-body);font-weight:500;font-size:.72rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.xsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.xsteps li{display:flex;gap:12px;align-items:flex-start;margin:0;background:#fff7f9;border-left:6px solid var(--c,#ffd8e4)}.xsteps .xn{flex:0 0 34px;height:34px;border-radius:50%;background:var(--cd,#9c3b5c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}.xsteps p{margin:4px 0 0;line-height:1.4}
 .thtile img{position:absolute;left:50%;top:-50px;transform:translateX(-50%);height:78px;width:auto;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .thtile[aria-pressed="true"]{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 6px 0 rgba(74,42,26,.12)}
 .thtile[aria-pressed="true"] img{transform:translateX(-50%) translateY(-4px) rotate(-6deg) scale(1.08)}
@@ -1086,8 +1087,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=f6c796299f"></script>
-<script src="real.js?v=f6c796299f"></script>
+<script src="content.js?v=f03a3183cd"></script>
+<script src="real.js?v=f03a3183cd"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -1139,7 +1140,7 @@ const T = {
   aGive:"Give her a coupon",aGiveBtn:"Give",aGiven:"Coupon added to her wallet.",
   aDate:"Test date (for trying special days)",aDateNote:"Leave empty to use today's real date.",
   aWorker:"Claude judge address",aWorkerNote:"Set after hosting. Empty means preview mode.",save:"Save",saved:"Saved",
-  aLock:"Lock",welcome:"Welcome gift",th_fight:"Fight Right",th_notes:"Our notes",th_checkin:"Monthly check-in",th_agree:"Agreements",th_calm:"Calm-down plan",th_wins:"Wins journal",th_jar:"Appreciation jar",emptyList:"Nothing here yet.",
+  aLock:"Lock",welcome:"Welcome gift",th_fight:"Fight Right",th_express:"Quick fight guide",th_notes:"Our notes",th_checkin:"Monthly check-in",th_agree:"Agreements",th_calm:"Calm-down plan",th_wins:"Wins journal",th_jar:"Appreciation jar",emptyList:"Nothing here yet.",
   ciHelp:"Once a month, each of you answers these. You see the other's answers after you send yours.",ciYours:"Your check-in",ciTheirs:"{o}'s check-in",ciWaiting:"{o} hasn't done this month's check-in yet.",ciLocked:"Send yours first to see it.",ciSend:"Send check-in",ciPast:"Past months",
   ciWell:"What went well for us this month?",ciHard:"What was hard?",ciAppr:"Something I appreciated about you",ciNeed:"What I need more of next month",ciTry:"One thing we could try together",
   agreeHelp:"The rules we decided together, so we don't forget them.",agreePh:"e.g. If one of us asks for a break, we take 20 minutes and come back.",
@@ -1200,7 +1201,7 @@ const T = {
   aGive:"Darle un cupón",aGiveBtn:"Dar",aGiven:"Cupón agregado a su cartera.",
   aDate:"Fecha de prueba (para probar días especiales)",aDateNote:"Déjala vacía para usar la fecha real.",
   aWorker:"Dirección del juez Claude",aWorkerNote:"Se pone al publicar. Vacía significa modo vista previa.",save:"Guardar",saved:"Guardado",
-  aLock:"Cerrar",welcome:"Regalo de bienvenida",th_fight:"Fight Right",th_notes:"Nuestras notas",th_checkin:"Check-in del mes",th_agree:"Acuerdos",th_calm:"Plan para calmarnos",th_wins:"Diario de logros",th_jar:"Frasco de aprecio",emptyList:"Todavía no hay nada.",
+  aLock:"Cerrar",welcome:"Regalo de bienvenida",th_fight:"Fight Right",th_express:"Pelea express",th_notes:"Nuestras notas",th_checkin:"Check-in del mes",th_agree:"Acuerdos",th_calm:"Plan para calmarnos",th_wins:"Diario de logros",th_jar:"Frasco de aprecio",emptyList:"Todavía no hay nada.",
   ciHelp:"Una vez al mes, cada uno contesta esto. Ves las respuestas del otro después de mandar las tuyas.",ciYours:"Tu check-in",ciTheirs:"El check-in de {o}",ciWaiting:"{o} todavía no hace el check-in de este mes.",ciLocked:"Manda el tuyo primero para verlo.",ciSend:"Enviar check-in",ciPast:"Meses pasados",
   ciWell:"¿Qué nos salió bien este mes?",ciHard:"¿Qué fue difícil?",ciAppr:"Algo que aprecié de ti",ciNeed:"Lo que necesito más el próximo mes",ciTry:"Algo que podríamos intentar juntos",
   agreeHelp:"Las reglas que decidimos juntos, para no olvidarlas.",agreePh:"ej. Si uno pide una pausa, tomamos 20 minutos y regresamos.",
@@ -2887,7 +2888,7 @@ async function shrink(file, max, q){ const bmp = await createImageBitmap(file); 
 /* ---------- THERAPY ---------- */
 let therapyTab = "fight", notesView = "shared";
 const TH = [
-  {k:"fight", c:"#bcdaf7", cd:"#3b5e7e", d:"caveman"}, {k:"notes", c:"#f3ec8a", cd:"#7d6f0e", d:"lobbyboy"}, {k:"checkin", c:"#dccff2", cd:"#634a93", d:"founder"},
+  {k:"fight", c:"#bcdaf7", cd:"#3b5e7e", d:"caveman"}, {k:"express", c:"#ffd8e4", cd:"#9c3b5c", d:"us"}, {k:"notes", c:"#f3ec8a", cd:"#7d6f0e", d:"lobbyboy"}, {k:"checkin", c:"#dccff2", cd:"#634a93", d:"founder"},
   {k:"agree", c:"#cfe6c4", cd:"#3f7a4a", d:"richman"}, {k:"calm", c:"#f8d2b8", cd:"#a9532a", d:"donotdisturb"}, {k:"wins", c:"#f6b3a7", cd:"#a8382a", d:"digger"}, {k:"jar", c:"#bfe6e2", cd:"#2e7570", d:"orange"}
 ];
 const CHECKIN_Q = ["ciWell","ciHard","ciAppr","ciNeed","ciTry"];
@@ -2899,6 +2900,10 @@ function simpleList(key, phKey, notifyEn, notifyEs){
     bind(){ $("#sf").onsubmit=e=>{ e.preventDefault(); const text=$("#sText").value.trim(); if(!text) return; list.unshift({by:me(),text,at:Date.now()}); notify(`${nameOf(me())} ${notifyEn}`, `${nameOf(me())} ${notifyEs}`); save(); render(); };
       document.querySelectorAll("[data-srm]").forEach(b=>b.onclick=()=>{ list.splice(+b.dataset.srm,1); save(); render(); }); }};
 }
+const EXPRESS = {
+  es:["Una persona expresa su inconformidad.","La otra refleja lo que entendió, asegurándose de que la primera se sienta comprendida.","La otra persona expresa su perspectiva y recibe el mismo espacio de comprensión.","Ambos reflexionamos sobre nuestra responsabilidad individual y qué podríamos haber hecho mejor.","Buscamos una solución juntos y establecemos un compromiso concreto cuando sea necesario."],
+  en:["One person shares what's bothering them.","The other reflects back what they understood, making sure the first feels understood.","The other person shares their perspective and gets the same space to be understood.","We both reflect on our own part and what we could have done better.","We look for a solution together and agree on a concrete commitment when needed."]};
+Object.assign(T.en,{exLead:"Our quick version, in 5 steps."}); Object.assign(T.es,{exLead:"Nuestra versión rápida, en 5 pasos."});
 /* V64: Fight Right as a step-by-step manual for when we're fighting (our own words, based on the book) */
 const FIGHT = [
   {es:{t:"Revisa cómo estás", d:["Antes de hablar, fíjate en tu cuerpo.","¿El corazón te late muy rápido? ¿Quieres ganar en vez de entender?"], q:""},
@@ -2957,6 +2962,10 @@ function renderTherapy(){
   if(therapyTab==="fight"){
     const cols = ["#cfe6c4","#bcdaf7","#f8d2b8","#dccff2"];
     body = fightHTML(); bind = bindFight;
+  } else if(therapyTab==="express"){
+    /* V106: Andrew's express summary of how to fight (his exact words in Spanish) */
+    const xs = EXPRESS[L()==="es"?"es":"en"];
+    body = `<p class="hint">${t("exLead")}</p><ol class="xsteps">${xs.map((x,i)=>`<li class="card"><span class="xn">${i+1}</span><p>${esc(x)}</p></li>`).join("")}</ol>`;
   } else if(therapyTab==="notes"){
     /* V68: shared notes for both + a private notebook for each person */
     const priv = notesView==="mine", list = S.notes.map((n,i)=>({...n,i})).filter(n=>priv ? (n.priv && n.by===me()) : !n.priv);
