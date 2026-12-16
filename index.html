@@ -816,6 +816,8 @@ main#view.home::before{display:none}
 .aggrp{margin:10px 0 0}.aggrp h4{margin:0 0 6px;font-size:1rem}.agcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px;margin:0 0 8px;border-left:6px solid var(--ac)}.agcard>div{flex:1}.agcard p{margin:0 0 4px;line-height:1.4;font-weight:600}
 .agcard{position:relative}.agcard .agx{position:absolute;top:6px;right:4px}.agtitle,.agtx{padding-right:30px}.agcard>div>small{display:block;margin-top:2px}
 .agtx{white-space:pre-line}.agcard .agtx,.agcard .agsec p,.agcard .agwho p,.aglist li{font-family:var(--f-round);font-weight:500;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.agform .field label{text-transform:none;letter-spacing:.01em}.agform .agf-him textarea{background:#f5f9fe;border-color:#bcdaf7}.agform .agf-her textarea{background:#fff6f9;border-color:#f3c3d3}.agform .agf-deal textarea{background:#f4faf1;border-color:#cfe6c4}.agform .agf-prob textarea{background:#fffaf3;border-color:#f8d2b8}
+.agl2{display:block;margin:4px 0 6px}
 .agtitle{margin:0 0 10px;font-size:1.25rem;line-height:1.2;color:var(--ink)}
 .agsec{margin:0 0 10px}.aglab{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin:0 0 3px}
 .agprob{background:#fff4e8;border-radius:10px;padding:8px 10px}
@@ -1099,8 +1101,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=40499d0fb1"></script>
-<script src="real.js?v=40499d0fb1"></script>
+<script src="content.js?v=091048933c"></script>
+<script src="real.js?v=091048933c"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -2918,6 +2920,25 @@ const EXPRESS = {
   en:["One person shares what's bothering them.","The other reflects back what they understood, making sure the first feels understood.","The other person shares their perspective and gets the same space to be understood.","We both reflect on our own part and what we could have done better.","We look for a solution together and agree on a concrete commitment when needed."]};
 Object.assign(T.en,{exLead:"Our quick version, in 5 steps."}); Object.assign(T.es,{exLead:"Nuestra versión rápida, en 5 pasos."});
 const AGCATS = [{k:"talk",e:"💬",c:"#bcdaf7"},{k:"money",e:"💰",c:"#f3ec8a"},{k:"home",e:"🏠",c:"#f8d2b8"},{k:"time",e:"⏰",c:"#dccff2"},{k:"family",e:"👨‍👩‍👧",c:"#f6b3a7"},{k:"other",e:"✨",c:"#cfe6c4"}];
+/* V109: the add form has one box per part (Andrew) */
+const AGF = [{k:"title",e:"📌"},{k:"prob",e:"⚠️"},{k:"pA",e:"💙",who:"him"},{k:"pH",e:"💗",who:"her"},{k:"iA",e:"🌱",who:"him"},{k:"iH",e:"🌱",who:"her"},{k:"deal",e:"✅"}];
+function agStruct(a){
+  const who = (k,txt,cls) => txt ? `<div class="agwho ${cls}"><b>${esc(nameOf(k))}</b><p>${esc(txt)}</p></div>` : "";
+  const items = String(a.deal).split(/\n+/).map(x=>x.replace(/^\s*[-•*·]\s*|^\s*\d+[.)]\s*/,"").trim()).filter(Boolean);
+  const list = items.length>1 ? items : (a.deal.match(/[^.!?]+[.!?]*/g)||[a.deal]).map(x=>x.trim()).filter(x=>x.length>1);
+  const p=a.persp||{}, m=a.imp||{};
+  return `${a.title?`<h5 class="agtitle">${esc(a.title)}</h5>`:""}
+    ${a.prob?`<div class="agsec agprob"><span class="aglab">⚠️ ${t("agl_prob")}</span><p>${esc(a.prob)}</p></div>`:""}
+    ${p.andrew||p.her?`<span class="aglab agl2">👀 ${t("agl_persp")}</span>${who("andrew",p.andrew,"him")}${who("her",p.her,"her")}`:""}
+    ${m.andrew||m.her?`<span class="aglab agl2">🌱 ${t("agl_imp")}</span>${who("andrew",m.andrew,"him")}${who("her",m.her,"her")}`:""}
+    <div class="agsec agdeal"><span class="aglab">✅ ${t("agl_deal")}</span><ul class="aglist">${list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+Object.assign(T.en,{agf_title:"Topic",agf_prob:"The problem",agf_pA:"{a}'s perspective",agf_pH:"{h}'s perspective",agf_iA:"How {a} can improve",agf_iH:"How {h} can improve",agf_deal:"Our agreement",
+  agfp_title:"e.g. Emotional support",agfp_prob:"What happened, or what we see differently",agfp_pA:"How he sees it and what he feels",agfp_pH:"How she sees it and what she feels",agfp_iA:"What he will do better",agfp_iH:"What she will do better",agfp_deal:"What we agree on. One per line.",
+  agfNeed:"Write the agreement first",agl_prob:"Problem",agl_persp:"Perspectives",agl_imp:"How each can improve",agl_deal:"Agreement"});
+Object.assign(T.es,{agf_title:"Tema",agf_prob:"El problema",agf_pA:"Perspectiva de {a}",agf_pH:"Perspectiva de {h}",agf_iA:"Cómo puede mejorar {a}",agf_iH:"Cómo puede mejorar {h}",agf_deal:"Nuestro acuerdo",
+  agfp_title:"ej. Apoyo emocional",agfp_prob:"Qué pasó o en qué pensamos distinto",agfp_pA:"Cómo lo ve él y qué siente",agfp_pH:"Cómo lo ve ella y qué siente",agfp_iA:"Qué va a hacer mejor él",agfp_iH:"Qué va a hacer mejor ella",agfp_deal:"Lo que acordamos. Uno por renglón.",
+  agfNeed:"Primero escribe el acuerdo",agl_prob:"Problema",agl_persp:"Perspectivas",agl_imp:"Cómo puede mejorar cada uno",agl_deal:"Acuerdo"});
 /* V108: long agreements read as sections: title, Problema, each person's view, and the agreements as a list */
 function agFmt(raw){
   const txt = String(raw||"").replace(/\r/g,"").trim();
@@ -3035,15 +3056,17 @@ function renderTherapy(){
     const used = AGCATS.filter(c=>all.some(a=>catOf(a)===c.k)); if(agreeCat!=="all" && !used.some(c=>c.k===agreeCat)) agreeCat="all";
     const shown = AGCATS.filter(c=>agreeCat==="all"||c.k===agreeCat).map(c=>({c, list:all.filter(a=>catOf(a)===c.k).reverse()})).filter(g=>g.list.length);
     body = `<p class="hint">${t("agreeHelp")}</p>
-      <form class="card" id="agf"><div class="field"><textarea id="agText" style="min-height:64px" placeholder="${esc(t("agreePh"))}" aria-label="${esc(t("agreePh"))}"></textarea></div>
+      <form class="card agform" id="agf">${AGF.map(f=>`<div class="field agf-${f.k} ${f.who?"agf-"+f.who:""}"><label for="agf_${f.k}">${f.e} ${t("agf_"+f.k,{a:nameOf("andrew"),h:nameOf("her")})}</label>${f.k==="title"?`<input id="agf_title" type="text" maxlength="80" placeholder="${esc(t("agfp_title"))}">`:`<textarea id="agf_${f.k}" style="min-height:${f.k==="deal"?84:60}px" placeholder="${esc(t("agfp_"+f.k))}"></textarea>`}</div>`).join("")}
         <p class="hint" style="margin:0 0 6px">${t("agCatQ")}</p><div class="agchips" role="radiogroup">${AGCATS.map((c,i)=>`<label class="agchip" style="--ac:${c.c}"><input type="radio" name="agc" value="${c.k}" ${c.k==="other"?"checked":""}><span>${c.e} ${t("ag_"+c.k)}</span></label>`).join("")}</div>
         <button class="btn small" type="submit">${t("add")}</button></form>
       ${all.length ? `<div class="agtop"><b>${t("agCount",{n:all.length})}</b></div>
         <div class="agfilter">${[{k:"all",e:"📋"}].concat(used).map(c=>`<button type="button" data-agf="${c.k}" aria-pressed="${agreeCat===c.k}">${c.e} ${t(c.k==="all"?"agAll":"ag_"+c.k)} <small>${c.k==="all"?all.length:all.filter(a=>catOf(a)===c.k).length}</small></button>`).join("")}</div>
-        ${shown.map(g=>`<section class="aggrp" style="--ac:${g.c.c}"><h4>${g.c.e} ${t("ag_"+g.c.k)}</h4>${g.list.map(a=>`<div class="agcard"><span class="agn">#${a.num}</span><div>${agFmt(a.text)}<small class="hint">${t("agBy",{n:nameOf(a.by),d:fmt(a.at)})}</small></div><button type="button" class="agx" data-agrm="${a.i}" aria-label="${t("remove")}">✕</button></div>`).join("")}</section>`).join("")}`
+        ${shown.map(g=>`<section class="aggrp" style="--ac:${g.c.c}"><h4>${g.c.e} ${t("ag_"+g.c.k)}</h4>${g.list.map(a=>`<div class="agcard"><span class="agn">#${a.num}</span><div>${a.deal?agStruct(a):agFmt(a.text)}<small class="hint">${t("agBy",{n:nameOf(a.by),d:fmt(a.at)})}</small></div><button type="button" class="agx" data-agrm="${a.i}" aria-label="${t("remove")}">✕</button></div>`).join("")}</section>`).join("")}`
       : `<div class="empty"><img class="sticker" src="${duck("richman")}" alt="">${t("emptyList")}</div>`}`;
-    bind = ()=>{ $("#agf").onsubmit=e=>{ e.preventDefault(); const text=$("#agText").value.trim(); if(!text) return; const cat=(document.querySelector('input[name="agc"]:checked')||{}).value||"other";
-        S.agreements.unshift({by:me(), text, at:Date.now(), cat}); agreeCat="all"; notify(`${nameOf(me())} added an agreement`, `${nameOf(me())} agregó un acuerdo`); save(); render(); };
+    bind = ()=>{ $("#agf").onsubmit=e=>{ e.preventDefault(); const v={}; AGF.forEach(f=>v[f.k]=$("#agf_"+f.k).value.trim()); if(!v.deal){ toast(t("agfNeed")); $("#agf_deal").focus(); return; } const cat=(document.querySelector('input[name="agc"]:checked')||{}).value||"other";
+        /* text = readable copy for phones that haven't updated yet */
+        const text=[v.title, v.prob&&"Problema: "+v.prob, v.pA&&"Andrew: "+v.pA, v.pH&&"Indiana: "+v.pH, v.iA&&"Andrew puede mejorar: "+v.iA, v.iH&&"Indiana puede mejorar: "+v.iH, "Acuerdos: "+v.deal].filter(Boolean).join("\n");
+        S.agreements.unshift({by:me(), text, at:Date.now(), cat, title:v.title, prob:v.prob, persp:{andrew:v.pA, her:v.pH}, imp:{andrew:v.iA, her:v.iH}, deal:v.deal}); agreeCat="all"; notify(`${nameOf(me())} added an agreement`, `${nameOf(me())} agregó un acuerdo`); save(); render(); };
       document.querySelectorAll("[data-agf]").forEach(b=>b.onclick=()=>{ agreeCat=b.dataset.agf; render(); });
       document.querySelectorAll("[data-agrm]").forEach(b=>b.onclick=()=>{ const a=S.agreements[+b.dataset.agrm]; if(!a) return;
         openSheet(`<div class="result"><h3>${t("agRmQ")}</h3><p class="q">“${esc(a.text)}”</p><div class="row-btns"><button class="btn" type="button" id="agRmYes">${t("remove")}</button><button class="btn ghost" type="button" data-close>${t("cancel")}</button></div></div>`);
