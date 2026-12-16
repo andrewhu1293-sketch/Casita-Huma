@@ -813,7 +813,15 @@ main#view.home::before{display:none}
 .nday{display:inline-block;background:var(--cd);color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:.82rem;margin:0 0 6px}.nnote .hint{display:block}.ntalk{display:block;margin:6px 0 2px;font-size:.85rem;color:var(--ink2)}
 .agchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.agchip input{position:absolute;opacity:0;pointer-events:none}.agchip span{display:inline-block;border-radius:999px;padding:8px 12px;background:#fff;border:2px solid var(--ac);font-weight:700;font-size:.85rem;cursor:pointer;min-height:36px}.agchip input:checked+span{background:var(--ac);border-color:var(--ink)}.agchip input:focus-visible+span{outline:2px solid var(--ink)}
 .agtop{margin:14px 0 6px}.agfilter{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.agfilter button{flex:0 0 auto;border:2px solid transparent;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:40px;color:var(--ink)}.agfilter button[aria-pressed="true"]{background:var(--cd);color:#fff}.agfilter small{opacity:.7;margin-left:2px}
-.aggrp{margin:10px 0 0}.aggrp h4{margin:0 0 6px;font-size:1rem}.agcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px;margin:0 0 8px;border-left:6px solid var(--ac)}.agcard>div{flex:1}.agcard p{margin:0 0 4px;line-height:1.4;font-weight:600}.agn{flex:0 0 auto;font-weight:800;color:var(--cd);font-size:.9rem;margin-top:2px}.agx{border:0;background:none;color:var(--ink2);font-size:1rem;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%}
+.aggrp{margin:10px 0 0}.aggrp h4{margin:0 0 6px;font-size:1rem}.agcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px;margin:0 0 8px;border-left:6px solid var(--ac)}.agcard>div{flex:1}.agcard p{margin:0 0 4px;line-height:1.4;font-weight:600}
+.agcard{position:relative}.agcard .agx{position:absolute;top:6px;right:4px}.agtitle,.agtx{padding-right:30px}.agcard>div>small{display:block;margin-top:2px}
+.agtx{white-space:pre-line}.agcard .agtx,.agcard .agsec p,.agcard .agwho p,.aglist li{font-family:var(--f-round);font-weight:500;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.agtitle{margin:0 0 10px;font-size:1.25rem;line-height:1.2;color:var(--ink)}
+.agsec{margin:0 0 10px}.aglab{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin:0 0 3px}
+.agprob{background:#fff4e8;border-radius:10px;padding:8px 10px}
+.agwho{border-radius:10px;padding:8px 10px;margin:0 0 8px}.agwho b{display:inline-block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin:0 0 4px;color:#fff}
+.agwho.her{background:#ffeef3}.agwho.her b{background:#c2577a}.agwho.him{background:#eaf3fd}.agwho.him b{background:#3b5e7e}
+.agdeal{background:#eef7ea;border-radius:10px;padding:8px 10px}.aglist{margin:2px 0 0;padding:0;list-style:none}.aglist li{position:relative;padding:0 0 6px 26px}.aglist li::before{content:"✓";position:absolute;left:4px;top:0;font-weight:800;color:#3f7a4a}.agn{flex:0 0 auto;font-weight:800;color:var(--cd);font-size:.9rem;margin-top:2px}.agx{border:0;background:none;color:var(--ink2);font-size:1rem;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%}
 .thtile img{position:absolute;left:50%;top:-50px;transform:translateX(-50%);height:78px;width:auto;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .thtile[aria-pressed="true"]{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 6px 0 rgba(74,42,26,.12)}
 .thtile[aria-pressed="true"] img{transform:translateX(-50%) translateY(-4px) rotate(-6deg) scale(1.08)}
@@ -1091,8 +1099,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=4fab132b75"></script>
-<script src="real.js?v=4fab132b75"></script>
+<script src="content.js?v=40499d0fb1"></script>
+<script src="real.js?v=40499d0fb1"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -2910,6 +2918,25 @@ const EXPRESS = {
   en:["One person shares what's bothering them.","The other reflects back what they understood, making sure the first feels understood.","The other person shares their perspective and gets the same space to be understood.","We both reflect on our own part and what we could have done better.","We look for a solution together and agree on a concrete commitment when needed."]};
 Object.assign(T.en,{exLead:"Our quick version, in 5 steps."}); Object.assign(T.es,{exLead:"Nuestra versión rápida, en 5 pasos."});
 const AGCATS = [{k:"talk",e:"💬",c:"#bcdaf7"},{k:"money",e:"💰",c:"#f3ec8a"},{k:"home",e:"🏠",c:"#f8d2b8"},{k:"time",e:"⏰",c:"#dccff2"},{k:"family",e:"👨‍👩‍👧",c:"#f6b3a7"},{k:"other",e:"✨",c:"#cfe6c4"}];
+/* V108: long agreements read as sections: title, Problema, each person's view, and the agreements as a list */
+function agFmt(raw){
+  const txt = String(raw||"").replace(/\r/g,"").trim();
+  const KNOWN = "Problemas?|Problem|Indiana|Andrew|Acuerdos?|Agreements?|Soluci[oó]n|Solution|Compromisos?|Commitments?|Tareas?|Homework|Notas?|Note|Contexto|Context|Por qu[eé]|Why";
+  const re = new RegExp("(^|\\n+|\\s+)("+KNOWN+")\\s*:\\s*|(^|\\n+)([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü ]{1,24}):\\s*","g");
+  const marked = txt.replace(re,(m,p1,l1,p2,l2)=>"\u0001"+(l1||l2)+"\u0002");
+  const parts = marked.split("\u0001");
+  if(parts.length<2) return `<p class="agtx">${esc(txt)}</p>`;
+  const title = parts[0].trim().replace(/^Acuerdo\s*#?\d*\s*[—–:-]\s*/i,"").trim();
+  const list = c => { const lines = c.split(/\n+/).map(x=>x.replace(/^\s*[-•*·]\s*|^\s*\d+[.)]\s*/,"").trim()).filter(Boolean);
+    const items = lines.length>1 ? lines : (c.match(/[^.!?]+[.!?]*/g)||[c]).map(x=>x.trim()).filter(x=>x.length>1);
+    return `<ul class="aglist">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; };
+  const secs = parts.slice(1).map(x=>{ const [lab,...r]=x.split("\u0002"); const c=r.join("").trim(), L0=lab.trim(), lo=L0.toLowerCase();
+    if(/^(indiana|andrew)$/.test(lo)) return `<div class="agwho ${lo==="indiana"?"her":"him"}"><b>${esc(nameOf(lo==="indiana"?"her":"andrew"))}</b><p>${esc(c)}</p></div>`;
+    if(/^(acuerdos?|agreements?|compromisos?|commitments?|tareas?|homework|soluci|solution)/.test(lo)) return `<div class="agsec agdeal"><span class="aglab">✅ ${esc(L0)}</span>${list(c)}</div>`;
+    if(/^(problemas?|problem)$/.test(lo)) return `<div class="agsec agprob"><span class="aglab">⚠️ ${esc(L0)}</span><p>${esc(c)}</p></div>`;
+    return `<div class="agsec"><span class="aglab">${esc(L0)}</span><p>${esc(c)}</p></div>`; }).join("");
+  return `${title?`<h5 class="agtitle">${esc(title)}</h5>`:""}${secs}`;
+}
 function dayLong(d){ return new Date(d+"T12:00:00").toLocaleDateString(L()==="es"?"es-MX":"en-US",{weekday:"short",day:"numeric",month:"long",year:"numeric"}); }
 Object.assign(T.en,{fvSteps:"Step by step",fvExpress:"Express",nDay:"Session date",nSession:"Session",agCatQ:"What is it about?",ag_talk:"Communication",ag_money:"Money",ag_home:"Home",ag_time:"Time together",ag_family:"Family & friends",ag_other:"Other",agAll:"All",agCount:"{n} agreements",agBy:"{n} · since {d}",agRmQ:"Remove this agreement?"});
 Object.assign(T.es,{fvSteps:"Paso a paso",fvExpress:"Express",nDay:"Fecha de la sesión",nSession:"Sesión",agCatQ:"¿De qué trata?",ag_talk:"Comunicación",ag_money:"Dinero",ag_home:"Casa",ag_time:"Tiempo juntos",ag_family:"Familia y amigos",ag_other:"Otros",agAll:"Todos",agCount:"{n} acuerdos",agBy:"{n} · desde el {d}",agRmQ:"¿Quitar este acuerdo?"});
@@ -3013,7 +3040,7 @@ function renderTherapy(){
         <button class="btn small" type="submit">${t("add")}</button></form>
       ${all.length ? `<div class="agtop"><b>${t("agCount",{n:all.length})}</b></div>
         <div class="agfilter">${[{k:"all",e:"📋"}].concat(used).map(c=>`<button type="button" data-agf="${c.k}" aria-pressed="${agreeCat===c.k}">${c.e} ${t(c.k==="all"?"agAll":"ag_"+c.k)} <small>${c.k==="all"?all.length:all.filter(a=>catOf(a)===c.k).length}</small></button>`).join("")}</div>
-        ${shown.map(g=>`<section class="aggrp" style="--ac:${g.c.c}"><h4>${g.c.e} ${t("ag_"+g.c.k)}</h4>${g.list.map(a=>`<div class="agcard"><span class="agn">#${a.num}</span><div><p>${esc(a.text)}</p><small class="hint">${t("agBy",{n:nameOf(a.by),d:fmt(a.at)})}</small></div><button type="button" class="agx" data-agrm="${a.i}" aria-label="${t("remove")}">✕</button></div>`).join("")}</section>`).join("")}`
+        ${shown.map(g=>`<section class="aggrp" style="--ac:${g.c.c}"><h4>${g.c.e} ${t("ag_"+g.c.k)}</h4>${g.list.map(a=>`<div class="agcard"><span class="agn">#${a.num}</span><div>${agFmt(a.text)}<small class="hint">${t("agBy",{n:nameOf(a.by),d:fmt(a.at)})}</small></div><button type="button" class="agx" data-agrm="${a.i}" aria-label="${t("remove")}">✕</button></div>`).join("")}</section>`).join("")}`
       : `<div class="empty"><img class="sticker" src="${duck("richman")}" alt="">${t("emptyList")}</div>`}`;
     bind = ()=>{ $("#agf").onsubmit=e=>{ e.preventDefault(); const text=$("#agText").value.trim(); if(!text) return; const cat=(document.querySelector('input[name="agc"]:checked')||{}).value||"other";
         S.agreements.unshift({by:me(), text, at:Date.now(), cat}); agreeCat="all"; notify(`${nameOf(me())} added an agreement`, `${nameOf(me())} agregó un acuerdo`); save(); render(); };

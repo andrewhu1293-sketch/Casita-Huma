@@ -5,9 +5,9 @@ import { getStore } from "@netlify/blobs";
 
 // What's new: change the id and the text on each update you want announced (same id = no new push).
 const NOTE = {
-  id: "v107-terapia",
-  title: "Terapia renovada 💬",
-  body: "Fight Right y Pelea express juntos, notas con fecha de sesión y acuerdos ordenados por tema.",
+  id: "v108-acuerdos",
+  title: "Acuerdos más fáciles de leer 📋",
+  body: "Cada acuerdo ahora se ve por partes: el problema, lo que siente cada uno y lo que acordamos.",
 };
 
 export default async () => {
