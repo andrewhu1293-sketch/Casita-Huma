@@ -1101,8 +1101,8 @@ html.psy body{animation:psyHue .7s linear infinite, psyWob 1.4s ease-in-out infi
 </div></div>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
-<script src="content.js?v=091048933c"></script>
-<script src="real.js?v=091048933c"></script>
+<script src="content.js?v=e67144b8b8"></script>
+<script src="real.js?v=e67144b8b8"></script>
 <script>/* Andrew's real questions go first; placeholders only fill up to 20 */
 (function(C,R){ if(!R) return; ["trivia","love"].forEach(k=>{ C[k]=[...R[k], ...C[k].slice(R[k].length)]; }); if(R.finish) C.finish=R.finish; C.loveRealN=R.love.length; })(window.CONTENT, window.CONTENT_REAL);</script>
 <script>
@@ -1271,6 +1271,13 @@ const authorOf = x => x && (x.by || x.from) || "";
 function mergeBy(local, remote, partner, newestFirst){
   const mine=(local||[]).filter(x=>authorOf(x)!==partner), theirs=(remote||[]).filter(x=>authorOf(x)===partner && !x.priv);
   return [...mine, ...theirs].sort((a,b)=>newestFirst ? (b.at||0)-(a.at||0) : (a.at||0)-(b.at||0)); }
+/* V110: notes and agreements belong to both: union of both phones' copies by author+time, minus what either one deleted
+   (the old per-author merge let one stale copy erase the other person's view of an entry) */
+const shareKey = x => authorOf(x)+"|"+(x.at||0);
+function unionShared(local, remote, del){ const gone=new Set(del||[]), m=new Map();
+  for(const x of (local||[])) if(x && !gone.has(shareKey(x))) m.set(shareKey(x), x);
+  for(const x of (remote||[])) if(x && !x.priv && !gone.has(shareKey(x)) && !m.has(shareKey(x))) m.set(shareKey(x), Object.assign({}, x));
+  return [...m.values()].sort((a,b)=>(b.at||0)-(a.at||0)); }
 function applyPartner(P, partner){
   /* V95: "Reiniciar intentos" for Indiana is pressed on Andrew's phone, so her phone applies it here; Andrew's phone keeps her real tries to show them */
   if(partner==="andrew" && P.triesGift && P.triesGift.p==="P"+periodIdx() && P.triesGift.at>(S.triesGiftSeen||0)){
@@ -1281,7 +1288,8 @@ function applyPartner(P, partner){
     if(P.tripUnlocked) S.tripUnlocked=true;
     const have=new Set(S.wallet.map(w=>w.uid)); (P.wallet||[]).filter(w=>w.from==="andrew" && !have.has(w.uid)).forEach(w=>S.wallet.unshift(Object.assign({},w))); }   // coupons Andrew gave her in ⚙️
   if(P.calm && P.calm[partner]) S.calm[partner]=P.calm[partner];
-  S.notes=mergeBy(S.notes, P.notes, partner, true); S.agreements=mergeBy(S.agreements, P.agreements, partner, true); S.wins=mergeBy(S.wins, P.wins, partner, true);
+  S.agDel=[...new Set([...(S.agDel||[]), ...(P.agDel||[])])]; S.noteDel=[...new Set([...(S.noteDel||[]), ...(P.noteDel||[])])];
+  S.notes=unionShared(S.notes, P.notes, S.noteDel); S.agreements=unionShared(S.agreements, P.agreements, S.agDel); S.wins=mergeBy(S.wins, P.wins, partner, true);
   S.checkins=mergeBy(S.checkins, P.checkins, partner, false); S.jar=mergeBy(S.jar, P.jar, partner, false);
   // monthly question: the asker owns the question, whoever answers owns the answer
   const ex=mergeBy(S.ex.map(e=>({...e, at:e.askedAt})), (P.ex||[]).map(e=>({...e, at:e.askedAt})), partner, false).map(({at,...e})=>e);
@@ -3039,7 +3047,7 @@ function renderTherapy(){
       $("#nf").onsubmit=e=>{ e.preventDefault(); const text=$("#nText").value.trim(); if(!text) return;
       S.notes.unshift({by:me(), title:$("#nTitle").value.trim(), text, at:Date.now(), priv, day:$("#nDay").value||ymd(today())});
       if(!priv) notify(`${nameOf(me())} added a therapy note`, `${nameOf(me())} agregó una nota de terapia`); else toast(t("nSavedP")); save(); render(); };
-      document.querySelectorAll("[data-nrm]").forEach(b=>b.onclick=()=>{ S.notes.splice(+b.dataset.nrm,1); save(); render(); }); };
+      document.querySelectorAll("[data-nrm]").forEach(b=>b.onclick=()=>{ const n=S.notes[+b.dataset.nrm]; if(n && !n.priv) (S.noteDel ||= []).push(shareKey(n)); S.notes.splice(+b.dataset.nrm,1); save(); render(); }); };
   } else if(therapyTab==="checkin"){
     const mk = monthKey(), mine = S.checkins.find(c=>c.month===mk && c.by===me()), theirs = S.checkins.find(c=>c.month===mk && c.by===other());
     const past = S.checkins.filter(c=>c.month!==mk).sort((a,b)=>b.at-a.at);
@@ -3070,7 +3078,7 @@ function renderTherapy(){
       document.querySelectorAll("[data-agf]").forEach(b=>b.onclick=()=>{ agreeCat=b.dataset.agf; render(); });
       document.querySelectorAll("[data-agrm]").forEach(b=>b.onclick=()=>{ const a=S.agreements[+b.dataset.agrm]; if(!a) return;
         openSheet(`<div class="result"><h3>${t("agRmQ")}</h3><p class="q">“${esc(a.text)}”</p><div class="row-btns"><button class="btn" type="button" id="agRmYes">${t("remove")}</button><button class="btn ghost" type="button" data-close>${t("cancel")}</button></div></div>`);
-        $("#agRmYes").onclick=()=>{ const k=S.agreements.indexOf(a); if(k>=0) S.agreements.splice(k,1); save(); closeSheet(); render(); }; }); };
+        $("#agRmYes").onclick=()=>{ const k=S.agreements.indexOf(a); (S.agDel ||= []).push(shareKey(a)); if(k>=0) S.agreements.splice(k,1); save(); closeSheet(); render(); }; }); };
   } else if(therapyTab==="wins"){
     const l = simpleList("wins","winsPh","added a win to the journal","agregó un logro al diario"); body = l.html; bind=l.bind;
   } else if(therapyTab==="calm"){
@@ -3163,7 +3171,7 @@ function renderAndrew(){
   $("#aGive").onclick=()=>{ const id=$("#aGiveSel").value; S.wallet.unshift({uid:"w"+Date.now(),cid:id,at:Date.now(),from:"andrew",usedAt:null}); save(); toast(t("aGiven")); badge(); };
   $("#aSave").onclick=()=>{ S.testDate=$("#aDate").value; S.worker=$("#aWorker").value.trim(); save(); toast(t("saved")); render(); };
   $("#aLock").onclick=()=>{ andrewOpen=false; render(); };
-  if($("#aDev")) $("#aDev").onclick=async()=>{ await backupNow(); delete S.device; andrewOpen=false; tab="play"; save(); render(); pickDevice(); };
+  if($("#aDev")) $("#aDev").onclick=async()=>{ clearTimeout(bkTimer); bkTimer=null; delete S.device; andrewOpen=false; tab="play"; save(); render(); pickDevice(); };
   document.querySelectorAll("[data-rtour]").forEach(b=>b.onclick=()=>{ const w=b.dataset.rtour; S.tourSeen ||= {}; S.tourSeen[w]=false; if(!HOSTED) S.player=w; tab="play"; andrewOpen=false; save(); render(); startTour(true); });
 }
 

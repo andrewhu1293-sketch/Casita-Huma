@@ -5,9 +5,9 @@ import { getStore } from "@netlify/blobs";
 
 // What's new: change the id and the text on each update you want announced (same id = no new push).
 const NOTE = {
-  id: "v109-acuerdos",
-  title: "Acuerdos por partes 📋",
-  body: "Ahora cada acuerdo se escribe por partes: el problema, la perspectiva de cada uno, cómo puede mejorar cada uno y el acuerdo.",
+  id: "v110-compartido",
+  title: "Acuerdos y notas para los dos 🤝",
+  body: "Ahora los acuerdos y las notas de terapia se ven en los dos celulares.",
 };
 
 export default async () => {
